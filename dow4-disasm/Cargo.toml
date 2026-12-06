@@ -1,0 +1,8 @@
+[package]
+name = "dow4-disasm"
+version = "0.1.0"
+edition = "2024"
+description = "Disassemble GameAssembly.dll functions by RVA (from runtime/dump.cs) without a full disassembler project"
+
+[dependencies]
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "intel", "instr_info"] }

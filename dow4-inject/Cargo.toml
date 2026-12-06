@@ -1,0 +1,17 @@
+[package]
+name = "dow4-inject"
+version = "0.1.0"
+edition = "2024"
+description = "Injector + command client for dow4-reader"
+
+[dependencies]
+serde_json = "1"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }

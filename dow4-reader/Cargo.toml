@@ -1,0 +1,13 @@
+[package]
+name = "dow4-reader"
+version = "0.1.0"
+edition = "2024"
+description = "Internal IL2CPP memory reader + Dear ImGui overlay for Dawn of War IV"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# DX11 is what DoW4 uses (Player.log: "Direct3D 11.0 [level 11.1]"); DX12 kept for when the game switches.
+hudhook = { version = "0.9.3", default-features = false, features = ["dx11", "dx12"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }

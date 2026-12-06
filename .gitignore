@@ -1,0 +1,8 @@
+# build output
+/target/
+
+# generated at runtime by the reader (log, dump.cs, settings, command files, DLL copies)
+/runtime/
+
+# handoff bundles (not for publication)
+/handoff/

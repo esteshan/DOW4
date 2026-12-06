@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["dow4-reader", "dow4-inject", "dow4-disasm", "dow4-crash"]
+
+[profile.release]
+debug = 1          # keep line info so panics/log backtraces stay readable
+panic = "unwind"   # render callback relies on catch_unwind
+
+# hudhook 0.9.3 with DOW4 fixes (see vendor/hudhook/src/renderer/backend/dx11.rs "DOW4 patch").
+[patch.crates-io]
+hudhook = { path = "vendor/hudhook" }
