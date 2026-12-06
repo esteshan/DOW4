@@ -1,0 +1,8 @@
+recording 29942111_Ork_vs_.jsonl (36 lines this session)
+29942111_Ork_vs_.jsonl  94 samples, 13.1 min, no outcome
+29942086_Ork_vs_.jsonl  122 samples, 16.9 min, loss
+29942038_AdeptusMechanicus_vs_Necron+Ork.jsonl  153 samples, 14.1 min, no outcome
+29942013_AdeptusMechanicus_vs_Ork.jsonl  134 samples, 16.3 min, win
+29941990_AdeptusMechanicus_vs_Necron+Ork.jsonl  53 samples, 14.4 min, win
+29941987_AdeptusMechanicus_vs_Necron+Ork.jsonl  69 samples, 14.4 min, win
+29941931_Ork_vs_AdeptusMechanicus+Ork+SpaceMarine.jsonl  73 samples, 37.1 min, win

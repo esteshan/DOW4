@@ -1,0 +1,50 @@
+# GAMEMASTER model, written by `dow4-inject gm fit`
+unit	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	*	unit_adm_datasmith_standard_default	29	0.969	0.974
+unit	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	*	unit_adm_skiranger_galvrifle_default	15	1.353	1.252
+unit	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	unit_adm_datasmith_standard_default	29	0.969	0.974
+unit	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	unit_adm_skiranger_galvrifle_default	15	1.353	1.252
+unit	networked	Ork		unit_ork_beastboy_choppa_default	1	0.000	0.857
+unit	networked	Ork		unit_ork_choppaboy_choppa_default	3	0.975	0.992
+unit	networked	Ork		unit_ork_deffdread_bigshoota_default	4	1.275	1.110
+unit	networked	Ork		unit_ork_deffkopta_rokkit_default	2	2.550	1.387
+unit	networked	Ork		unit_ork_flashgitz_snazzgun_default	1	0.000	0.857
+unit	networked	Ork		unit_ork_gretchin_blasta_default	1	0.000	0.857
+unit	networked	Ork		unit_ork_gunwagon_kannon_default	1	2.925	1.275
+unit	networked	Ork		unit_ork_meganob_kustomshoota_default	3	1.950	1.317
+unit	networked	Ork		unit_ork_shootaboy_shoota_default	8	0.000	0.600
+unit	networked	Ork		unit_ork_squighogboy_standard_default	2	0.000	0.750
+unit	networked	Ork		unit_ork_stormboy_choppa_default	4	1.275	1.110
+unit	networked	Ork	*	unit_ork_beastboy_choppa_default	1	0.000	0.857
+unit	networked	Ork	*	unit_ork_choppaboy_choppa_default	3	0.975	0.992
+unit	networked	Ork	*	unit_ork_deffdread_bigshoota_default	4	1.275	1.110
+unit	networked	Ork	*	unit_ork_deffkopta_rokkit_default	2	2.550	1.387
+unit	networked	Ork	*	unit_ork_flashgitz_snazzgun_default	1	0.000	0.857
+unit	networked	Ork	*	unit_ork_gretchin_blasta_default	1	0.000	0.857
+unit	networked	Ork	*	unit_ork_gunwagon_kannon_default	1	2.925	1.275
+unit	networked	Ork	*	unit_ork_meganob_kustomshoota_default	3	1.950	1.317
+unit	networked	Ork	*	unit_ork_shootaboy_shoota_default	8	0.000	0.600
+unit	networked	Ork	*	unit_ork_squighogboy_standard_default	2	0.000	0.750
+unit	networked	Ork	*	unit_ork_stormboy_choppa_default	4	1.275	1.110
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	0	0.444	0.556	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	1	0.573	0.427	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	2	0.490	0.510	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	3	0.529	0.471	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	4	0.550	0.450	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	5	0.409	0.591	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	6	0.184	0.816	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	7	0.521	0.479	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	8	0.385	0.615	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	9	0.500	0.500	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	10	0.549	0.451	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	11	0.500	0.500	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	12	0.401	0.599	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	13	0.361	0.639	0.000	1
+prior	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	14	0.394	0.606	0.000	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	8	0.749	0.083	0.168	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	9	0.774	0.104	0.122	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	10	0.932	0.000	0.068	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	11	0.942	0.000	0.058	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	12	0.938	0.000	0.062	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	13	0.947	0.000	0.053	1
+prior	mission:DesertWasteland_DesertIndustries_c02m01_TheSignal	AdeptusMechanicus	Necron+Ork	14	0.872	0.000	0.128	1
+profile	mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication	AdeptusMechanicus	Ork	balanced	1	0

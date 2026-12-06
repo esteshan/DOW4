@@ -1,0 +1,19 @@
+error: enemy: unexpected battle command handler (KingArt.GameLib.Control.RemoteCommandHandler)
+tick 8209 | bounds x 158..423 y -296..-97 | ours 2 units 11 buildings | enemy 0 units 0 buildings | 1 fight(s) | enemy squads at our base: 0
+  fight at (178, -218) r 15: 1 ours vs 0 enemy, 189 from our production3
+our units:
+  (   178,   -218) meganob_kustomshoota             19% HIT
+  (   343,   -268) meganob_kustomshoota             25%
+enemy units:
+our buildings:
+  (   309,   -117) banner_s1                        100%
+  (   249,   -229) banner_s1                        100%
+  (   231,   -275) banner_s1                        100%
+  (   250,   -254) banner_s1                        100%
+  (   401,   -271) hq_s1                            100%
+  (   345,   -183) mekgun_megakannon_s1             100%
+  (   255,   -266) powergenerator_s1                100%
+  (   242,   -276) powernode_edge_s1                
+  (   385,   -247) production1_s1                   100%
+  (   403,   -217) production2_s1                   100%
+  (   359,   -275) production3_s1                   100%

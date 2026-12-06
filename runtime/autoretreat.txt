@@ -1,0 +1,2 @@
+  16777220 unit_ork_meganob_kustomshoota_default     25%  ok                           last damage 569 ticks ago
+  16777229 unit_ork_meganob_kustomshoota_default    100%  ok                           last damage 341 ticks ago

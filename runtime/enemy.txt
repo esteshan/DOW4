@@ -1,0 +1,2 @@
+error: unexpected battle command handler (KingArt.GameLib.Control.RemoteCommandHandler)
+own slot 6  enemies 0  | self-check not run (snapshot refused) | 0 ms

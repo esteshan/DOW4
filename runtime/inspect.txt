@@ -1,0 +1,38 @@
+0x2121D8A9C0 : KingArt.BattleLib.Factions.BattleSlot (klass 0x31619D10, KingArt.BattleLib.Public.dll)
+  +0x10    BattleSlot.<Id>k__BackingField KingArt.BattleLib.Factions.BattleSlotId  = 6
+  +0x14    BattleSlot.<Faction>k__BackingField KingArt.BattleLib.Config.Faction         = Ork (2)
+  +0x18    BattleSlot.<TeamId>k__BackingField KingArt.BattleLib.Factions.TeamId        = 2
+  +0x1C    BattleSlot.<AllUnitsScriptGroupId>k__BackingField System.Int32                             = 93
+  +0x20    BattleSlot.<AllStructuresScriptGroupId>k__BackingField System.Int32                             = 94
+  +0x24    BattleSlot.<UseAsEnemyOverrides>k__BackingField System.Boolean                           = false
+  +0x25    BattleSlot.<IsConstructionDisabled>k__BackingField System.Boolean                           = false
+  +0x28    BattleSlot.<RegisteredOperators>k__BackingField System.Collections.Generic.List<KingArt.BattleLib.Players.Operator> = raw 0x1563BFFBD0
+  +0x30    BattleSlot.<IsProductionDisabled>k__BackingField System.Boolean                           = false
+  +0x31    BattleSlot.<RemoveProductionRequirements>k__BackingField System.Boolean                           = false
+  +0x32    BattleSlot.<IgnoreResearchConditionsForConstruction>k__BackingField System.Boolean                           = false
+  +0x33    BattleSlot.<IgnoreResearchConditionsForUpgrades>k__BackingField System.Boolean                           = false
+  +0x34    BattleSlot.<IgnoreConditionsForResearch>k__BackingField System.Boolean                           = false
+  +0x38    BattleSlot.<CameraStartPosition>k__BackingField Vectrics.Vector2D                        = {X=369.8425, Y=-239.66809}
+  +0x40    BattleSlot.<SetArmyPainterSchemeId>k__BackingField System.String                            = "badmoons_8J73Gki7mkeSiq62V9CwbA"
+  +0x48    BattleSlot.<IsRefundingPartialCostOnUnitDeath>k__BackingField System.Boolean                           = true
+  +0x49    BattleSlot.<IsReinforceDisabled>k__BackingField System.Boolean                           = false
+  +0x50    BattleSlot.<LastStandLoadout>k__BackingField System.Collections.Generic.List<System.String> = raw 0x0
+  +0x58    BattleSlot.<PayResourceTaxes>k__BackingField System.Boolean                           = true
+  +0x59    BattleSlot.<EnableUnitUpkeep>k__BackingField System.Boolean                           = true
+  +0x60    BattleSlot.<SubFactionId>k__BackingField System.String                            = null
+  +0x68    BattleSlot.<ModelVariantScheme>k__BackingField System.String                            = "badmoons_8J73Gki7mkeSiq62V9CwbA"
+  +0x70    BattleSlot.<OverrideMiniMapNorthPosition>k__BackingField System.Boolean                           = false
+  +0x74    BattleSlot.<MiniMapOverrideRotation>k__BackingField System.Int32                             = 0
+  +0x78    BattleSlot.<ChosenHeroIdentifiers>k__BackingField System.Collections.Generic.List<System.String> = raw 0x15D1AB3600
+  +0x80    BattleSlot.<NoHeroFallback>k__BackingField System.String                            = ""
+  +0x88    BattleSlot.<ScenarioModifiers>k__BackingField KingArt.BattleLib.Config.ScenarioModifiersConfig = 0x13178791A0 <KingArt.BattleLib.Config.ScenarioModifiersConfig>
+  +0x90    BattleSlot.<DisplayGraph>k__BackingField System.Boolean                           = true
+  +0x91    BattleSlot.<SharesResources>k__BackingField System.Boolean                           = true
+  +0x98    BattleSlot.<StratagemWhitelist>k__BackingField System.Collections.Generic.List<KingArt.BattleLib.Config.StratagemWhitelistEntry> = raw 0x15FD45F870
+  +0xA0    BattleSlot.<AvailableSubFactions>k__BackingField KingArt.Utils.Collections.Readonly.ReadonlyList<KingArt.BattleLib.Config.BattleSlotSubFactionDefinition> = raw 0x165FBDBD80
+  +0xA8    BattleSlot._allowedAutoAbilities System.Collections.Generic.List<KingArt.BattleLib.Abilities.AbilityTag> = raw 0x165FEEB450
+  +0xB0    BattleSlot._autoAbilityDelayOverrides System.Collections.Generic.Dictionary<KingArt.BattleLib.Abilities.AbilityTag,System.Single> = raw 0x16770F44E0
+  +0xB8    BattleSlot.<StratagemsEnabled>k__BackingField System.Boolean                           = true
+  +0xB9    BattleSlot.<IsRetreatDisabled>k__BackingField System.Boolean                           = false
+  +0xBC    BattleSlot.<SelectedHeroReviveOption>k__BackingField KingArt.BattleLib.Systems.HeroReviveOption = 3
+

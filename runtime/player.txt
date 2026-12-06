@@ -1,0 +1,15 @@
+battle      0x20D7A23640  tick 15044
+player      Overlord  (operator 0x215F5E6100)
+slot        6  (0x2121D8A9C0)
+team        2
+faction     Ork
+subfaction  none chosen (SubFactionId null)
+scheme      badmoons_8J73Gki7mkeSiq62V9CwbA
+slot check  ok (dictionary key == BattleSlotResources.BattleSlotId)
+resources   (raw Balance / Limit / Ignored)
+  Requisition            610.51 /      -1.00
+  Power                  312.01 /      -1.00
+  Dominion                86.33 /      -1.00
+  Waaagh                  55.07 /      -1.00
+  Population             151.00 /     180.00  (29 used)
+  VictoryPoints          538.00 /      -1.00

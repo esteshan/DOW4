@@ -1,0 +1,34 @@
+dict 0x1320B24DE0
+entries 0x1676502000 elem System.Collections.Generic.Dictionary`2/Entry (0x33EF46C8) size 28 count Some(27)
+  field hashCode System.Int32 off 0x10 kind I4 static=false
+  field next System.Int32 off 0x14 kind I4 static=false
+  field key KingArt.BattleLib.Resources.BattleSlotResourceId off 0x18 kind Value(8, 815808752) static=false
+  field value KingArt.BattleLib.Resources.LastIncomeData off 0x20 kind Value(12, 815810352) static=false
+  [{BattleSlotId=-1, ResourceType=Requisition (0)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=-1, ResourceType=Power (1)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=-1, ResourceType=Dominion (5)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=-1, ResourceType=VictoryPoints (7)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=0, ResourceType=Requisition (0)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=0, ResourceType=Power (1)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=0, ResourceType=Dominion (5)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=0, ResourceType=VictoryPoints (7)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=1, ResourceType=Requisition (0)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=1, ResourceType=Power (1)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=1, ResourceType=Dominion (5)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=1, ResourceType=VictoryPoints (7)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=2, ResourceType=Requisition (0)}] => {UnmodifiedGross=5.167, Gross=5.167, Net=5.167}
+  [{BattleSlotId=2, ResourceType=Power (1)}] => {UnmodifiedGross=0.25, Gross=0.25, Net=0.25}
+  [{BattleSlotId=2, ResourceType=Dominion (5)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=2, ResourceType=VictoryPoints (7)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=3, ResourceType=Requisition (0)}] => {UnmodifiedGross=5.167, Gross=5.167, Net=5.167}
+  [{BattleSlotId=3, ResourceType=Power (1)}] => {UnmodifiedGross=0.25, Gross=0.25, Net=0.25}
+  [{BattleSlotId=3, ResourceType=Dominion (5)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=3, ResourceType=VictoryPoints (7)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=4, ResourceType=Requisition (0)}] => {UnmodifiedGross=5.167, Gross=5.167, Net=5.167}
+  [{BattleSlotId=4, ResourceType=Power (1)}] => {UnmodifiedGross=0.25, Gross=0.25, Net=0.25}
+  [{BattleSlotId=4, ResourceType=Dominion (5)}] => {UnmodifiedGross=0.46918267, Gross=0.46918267, Net=0.46918267}
+  [{BattleSlotId=4, ResourceType=VictoryPoints (7)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=2, ResourceType=Waaagh (3)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=3, ResourceType=Waaagh (3)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+  [{BattleSlotId=4, ResourceType=Waaagh (3)}] => {UnmodifiedGross=0, Gross=0, Net=0}
+

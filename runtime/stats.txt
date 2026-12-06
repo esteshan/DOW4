@@ -1,0 +1,167 @@
+tick 19025 | outcome state 1 result 0 type 0 winning [] losing [] | 71 per-identifier, 89 per-slot entries
+army rating slot 1: 0 at tick 18580 (87 points)
+army rating slot 2: 46 at tick 17104 (105 points)
+army rating slot 3: 0 at tick 19021 (11 points)
+army rating slot 4: 65 at tick 18395 (37 points)
+army rating slot 5: 88 at tick 18322 (23 points)
+army rating slot 6: 53 at tick 17937 (9 points)
+slot 1   Produced        key 0    19
+slot 1   Produced        key 2    19
+slot 1   Lost            key 0    22
+slot 1   Lost            key 2    16
+slot 1   Killed          key 0    4
+slot 1   ResEarn         key 0    3755.4172
+slot 1   ResEarn         key 1    222.98424
+slot 1   ResEarn         key 5    165.86063
+slot 1   ResEarn         key 6    11.811918
+slot 1   ResSpent        key 0    3421.5
+slot 1   ResSpent        key 1    182.67502
+slot 1   ResSpent        key 2    0
+slot 1   ResSpent        key 6    3
+slot 1   DamageDealt     key 0    41346.94
+slot 1   Research        key 0    15
+slot 1   StructDestroyed key 0    1
+slot 2   Produced        key 0    17
+slot 2   Produced        key 2    14
+slot 2   Lost            key 0    20
+slot 2   Lost            key 2    9
+slot 2   Lost            key 4    7
+slot 2   ResEarn         key 0    3241.266
+slot 2   ResEarn         key 1    222.21428
+slot 2   ResEarn         key 3    84.24665
+slot 2   ResEarn         key 5    157.21613
+slot 2   ResSpent        key 0    2675
+slot 2   ResSpent        key 1    132.5
+slot 2   ResSpent        key 2    5
+slot 2   DamageDealt     key 0    36913.5
+slot 2   Research        key 0    7
+slot 3   Produced        key 0    2
+slot 3   Produced        key 2    20
+slot 3   Lost            key 0    3
+slot 3   Lost            key 2    5
+slot 3   Killed          key 0    2
+slot 3   ResEarn         key 0    3663.881
+slot 3   ResEarn         key 1    221.8984
+slot 3   ResEarn         key 5    165.02179
+slot 3   ResEarn         key 6    9.801995
+slot 3   ResSpent        key 0    3446
+slot 3   ResSpent        key 1    155
+slot 3   ResSpent        key 2    0
+slot 3   ResSpent        key 6    8
+slot 3   DamageDealt     key 0    27554.715
+slot 3   Research        key 0    4
+slot 4   Produced        key 0    11
+slot 4   Produced        key 2    55
+slot 4   Lost            key 0    6
+slot 4   Lost            key 2    1
+slot 4   Killed          key 0    19
+slot 4   ResEarn         key 0    5990.8975
+slot 4   ResEarn         key 1    329.99802
+slot 4   ResEarn         key 5    936.65533
+slot 4   ResEarn         key 6    22.59272
+slot 4   ResSpent        key 2    29
+slot 4   ResSpent        key 5    830.41125
+slot 4   ResSpent        key 6    15
+slot 4   DamageDealt     key 0    80262.66
+slot 4   Research        key 0    8
+slot 4   StructDestroyed key 0    11
+slot 5   Produced        key 0    9
+slot 5   Produced        key 2    31
+slot 5   Lost            key 4    1
+slot 5   Killed          key 0    26
+slot 5   ResEarn         key 0    3834.7253
+slot 5   ResEarn         key 1    331.14236
+slot 5   ResEarn         key 5    258.97852
+slot 5   ResEarn         key 6    23.748528
+slot 5   ResSpent        key 0    4061.5
+slot 5   ResSpent        key 1    186
+slot 5   ResSpent        key 2    78
+slot 5   ResSpent        key 6    22
+slot 5   DamageDealt     key 0    88121.89
+slot 5   Research        key 0    17
+slot 5   StructDestroyed key 0    8
+slot 6   Produced        key 0    3
+slot 6   Produced        key 2    26
+slot 6   Killed          key 0    5
+slot 6   ResEarn         key 0    4431.595
+slot 6   ResEarn         key 1    329.19427
+slot 6   ResEarn         key 5    259.36847
+slot 6   ResEarn         key 6    10.730032
+slot 6   ResSpent        key 0    4009
+slot 6   ResSpent        key 1    281
+slot 6   ResSpent        key 2    29
+slot 6   ResSpent        key 6    8
+slot 6   DamageDealt     key 0    34607.508
+slot 6   Research        key 0    8
+slot 6   StructDestroyed key 0    5
+slot 1   Produced        unit_adm_datasmith_standard_default              2
+slot 1   Produced        unit_adm_katabreach_hvyarcrifle_default          1
+slot 1   Produced        unit_adm_katadestroy_gravcannon_default          2
+slot 1   Produced        unit_adm_sicarian_blades_default                 2
+slot 1   Produced        unit_adm_skiranger_galvrifle_default             1
+slot 1   Produced        unit_adm_skivanguard_radium_default              11
+slot 1   Lost            bdg_adm_hq_s1                                    1
+slot 1   Lost            bdg_adm_listeningpost_s1                         1
+slot 1   Lost            bdg_adm_listeningpost_s2                         1
+slot 1   Lost            bdg_adm_production1_s1                           1
+slot 1   Lost            bdg_adm_production2_s1                           1
+slot 1   Lost            bdg_adm_pylon_s1                                 6
+slot 1   Lost            bdg_adm_shieldsmall_s1                           3
+slot 1   Lost            bdg_adm_turretsmall_cognishvystubber_s1          2
+slot 1   Lost            unit_adm_datasmith_standard_default              3
+slot 1   Lost            unit_adm_katabreach_hvyarcrifle_default          1
+slot 1   Lost            unit_adm_katadestroy_flame-kataplasculv          1
+slot 1   Lost            unit_adm_katadestroy_gravcannon_default          1
+slot 1   Lost            unit_adm_sicarian_blades_default                 2
+slot 1   Lost            unit_adm_skiranger_galvrifle_default             1
+slot 1   Lost            unit_adm_skivanguard_radium_default              13
+slot 2   Produced        unit_ork_beastboy_choppa_default                 1
+slot 2   Produced        unit_ork_choppaboy_choppa_default                2
+slot 2   Produced        unit_ork_deffdread_bigshoota_default             2
+slot 2   Produced        unit_ork_deffkopta_rokkit_default                2
+slot 2   Produced        unit_ork_flashgitz_snazzgun_default              1
+slot 2   Produced        unit_ork_gretchin_blasta_default                 1
+slot 2   Produced        unit_ork_shootaboy_shoota_default                7
+slot 2   Produced        unit_ork_stormboy_choppa_default                 1
+slot 2   Lost            bdg_ork_banner_s1                                2
+slot 2   Lost            bdg_ork_cover_s1                                 1
+slot 2   Lost            bdg_ork_hq_s1                                    1
+slot 2   Lost            bdg_ork_listeningpost_s2                         1
+slot 2   Lost            bdg_ork_mekgun_megakannon_s1                     1
+slot 2   Lost            bdg_ork_production1_s1                           1
+slot 2   Lost            bdg_ork_production2_s1                           1
+slot 2   Lost            bdg_ork_production3_s1                           1
+slot 2   Lost            ork_deffdread_bigshoota                          1
+slot 2   Lost            ork_deffdread_skorcha                            1
+slot 2   Lost            ork_deffkopta_rokkit                             5
+slot 2   Lost            unit_ork_beastboy_choppa_default                 2
+slot 2   Lost            unit_ork_choppaboy_choppa_default                2
+slot 2   Lost            unit_ork_deffdread_bigshoota_default             1
+slot 2   Lost            unit_ork_deffdread_skorcha                       1
+slot 2   Lost            unit_ork_deffkopta_rokkit_default                1
+slot 2   Lost            unit_ork_flashgitz_snazzgun_default              2
+slot 2   Lost            unit_ork_gretchin_blasta_default                 2
+slot 2   Lost            unit_ork_shootaboy_shoota_default                8
+slot 3   Produced        unit_spm_asintercessor_chainswd_default          1
+slot 3   Produced        unit_spm_infiltrat_boltcarbine_default           1
+slot 3   Lost            bdg_spm_listeningpost_s2                         2
+slot 3   Lost            bdg_spm_production1_s1                           1
+slot 3   Lost            bdg_spm_researchcenter_s1                        1
+slot 3   Lost            bdg_spm_turretsmall_base_s1                      1
+slot 3   Lost            unit_spm_asintjumppack_jump                      1
+slot 3   Lost            unit_spm_infiltrat_boltcarbine_default           1
+slot 4   Produced        unit_nec_destroyerskorpekh_blades_default        5
+slot 4   Produced        unit_nec_immortal_gaussblaster_default           3
+slot 4   Produced        unit_nec_scarabs_standard_default                1
+slot 4   Produced        unit_nec_warrior_gaussflayer_default             2
+slot 4   Lost            bdg_nec_production1_s1                           1
+slot 4   Lost            unit_nec_destroyerskorpekh_blades_default        1
+slot 4   Lost            unit_nec_scarabs_standard_default                2
+slot 4   Lost            unit_nec_warrior_gaussreaper                     3
+slot 5   Produced        unit_adm_datasmith_standard_default              3
+slot 5   Produced        unit_adm_kastelan_incencomb_default              2
+slot 5   Produced        unit_adm_knightcastellan_standard_default        1
+slot 5   Produced        unit_adm_skiranger_galvrifle_default             1
+slot 5   Produced        unit_adm_skivanguard_radium_default              2
+slot 6   Produced        unit_spm_bladeguard_default                      1
+slot 6   Produced        unit_spm_intercessor_boltrifle_default           2

@@ -1,0 +1,31 @@
+slot 6  entities 4  | self-check ok (records 54/54 own EntityId; installed 3/3 match; upgrading 0/0 have progress; option names 11/11) | 8 ms
+
+UNIT     unit_ork_gretchin_blasta_default  entity 311  (1 slots, 1 installed) @0x2DB1B1040
+  slot 0 starterskill     Single     installed  upg_ork_repair_ability
+      options: #251 upg_ork_repair_ability []
+
+UNIT     unit_ork_shootaboy_shoota_default  entity 720  (4 slots, 0 installed) @0x2E0DFD5C0
+  slot 0 weapon           Single     free       -
+      options: #253 upg_ork_shootaboy_bigshoota [req:30 power:0]
+  slot 1 nob              Loadout    free       -
+      options: #216 upg_ork_boy_nob (conditions not met) [req:10 power:5]
+  slot 2 moremodels       Single     free       -
+      options: #254 upg_ork_shootaboy_moremodels (conditions not met) [req:50 power:0]
+  slot 3 moremodels2      Single     free       -
+      options: #255 upg_ork_shootaboy_moremodels2 (conditions not met) [req:50 power:0]
+
+UNIT     unit_ork_stormboy_choppa_default  entity 707  (3 slots, 1 installed) @0x131C388C80
+  slot 0 starterskill     Single     installed  upg_ork_rocketjump_ability
+      options: #252 upg_ork_rocketjump_ability []
+  slot 1 moremodels       Single     free       -
+      options: #259 upg_ork_stormboy_moremodels (conditions not met) [req:50 power:0]
+  slot 2 moremodels2      Single     free       -
+      options: #260 upg_ork_stormboy_moremodels2 (conditions not met) [req:50 power:0]
+
+BUILDING bdg_ork_powernode_edge_s1  entity 558  (3 slots, 1 installed) @0x2DF10CB00
+  slot 0 upg_powergenerator1 Single     installed  upg_ork_powergenerator1
+      options: #248 upg_ork_powergenerator1 [req:150 power:0]
+  slot 1 upg_powergenerator2 Single     free       -
+      options: #249 upg_ork_powergenerator2 [req:150 power:0]
+  slot 2 upg_powergenerator3 Single     free       -
+      options: #250 upg_ork_powergenerator3 [req:150 power:0]

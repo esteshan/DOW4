@@ -1,0 +1,12 @@
+slot 6  buildings 11  | self-check ok (entity id matches 64 of 64 map structures; pool active 64)
+  bdg_com_flagpole_s1                      hp     0% (        0/1) FinishedStructure        pos (  182.2, -226.6) INVULNERABLE  entity 294 structure 1 dm 0x2F95BDA50 @0x2F95BD960
+  bdg_ork_banner_s1                        hp   100% (  1200/1200) FinishedStructure        pos (  309.1, -117.4)  entity 343 structure 39 dm 0x2F7F4E870 @0x2F68DE5A0
+  bdg_ork_banner_s1                        hp   100% (  1200/1200) FinishedStructure        pos (  249.0, -229.4)  entity 344 structure 40 dm 0x2F68DE4B0 @0x2F68DE3C0
+  bdg_ork_banner_s1                        hp   100% (  1200/1200) FinishedStructure        pos (  188.6, -222.8)  entity 586 structure 12 dm 0x2EF97ED20 @0x2F891A4B0
+  bdg_ork_banner_s1                        hp    82% (   990/1200) FinishedStructure        pos (  174.1, -221.6)  entity 606 structure 50 dm 0x2EFA4D000 @0x2EFA66F00
+  bdg_ork_hq_s1                            hp   100% (  8000/8000) FinishedStructure        pos (  401.2, -270.7)  entity 342 structure 38 dm 0x2F7F4EA50 @0x2F7F4E960
+  bdg_ork_mekgun_megakannon_s1             hp   100% (  2500/2500) FinishedStructure        pos (  345.5, -182.7)  entity 345 structure 41 dm 0x2F68DE2D0 @0x2F68DE1E0
+  bdg_ork_powergenerator_s1                hp   100% (  2000/2000) FinishedStructure        pos (  255.2, -265.6)  entity 622 structure 14 dm 0x2F891A1E0 @0x2F891A0F0
+  bdg_ork_powernode_edge_s1                hp     0% (        0/1) FinishedStructure        pos (  242.0, -276.3) INVULNERABLE  entity 558 structure 48 dm 0x2F95BD1E0 @0x2F0D4F5A0
+  bdg_ork_production1_s1                   hp   100% (  2700/2700) FinishedStructure        pos (  384.7, -247.1) PRODUCING RESEARCHING  entity 515 structure 42 dm 0x2EF8D6C30 @0x2EF8D6B40
+  bdg_ork_production2_s1                   hp   100% (  1500/1500) ConstructionSite     18% pos (  403.1, -217.1)  entity 694 structure 46 dm 0x2EF9A8C30 @0x2EF9A8780

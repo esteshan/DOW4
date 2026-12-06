@@ -1,0 +1,20 @@
+KingArt.BattleLib.Config.ScenarioModes:
+       0 None
+       1 Singleplayer
+       2 Multiplayer
+       4 Campaign
+       8 Skirmish
+      16 Crusade
+      32 TheLastStand
+  -2147483648 Implicit
+KingArt.BattleLib.Config.MissionType:
+       0 Annihilation
+       1 Domination
+       2 Dropzone
+       3 Conquer
+       4 Protect
+       5 Assault
+       6 Race
+       7 GatherAndKill
+       8 Pathway
+       9 TheLastStand

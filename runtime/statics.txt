@@ -1,0 +1,8 @@
+System.Boolean (klass 0x30265440) statics @ 0x6CD61340
+  True                                     System.Int32                         = const
+  False                                    System.Int32                         = const
+  TrueLiteral                              System.String                        = const
+  FalseLiteral                             System.String                        = const
+  TrueString                               System.String                        = "True"
+  FalseString                              System.String                        = "False"
+

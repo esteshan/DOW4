@@ -1,0 +1,9 @@
+  * 515    production1_s1               #134  res_ork_veterancy_basicboys_1                  [waaagh:28         ] would start (blocked)
+    515    production1_s1               #131  res_ork_unitcostreduction_prod1_advanced_1     [waaagh:28         ] after current pick
+    515    production1_s1               #119  res_ork_productionspeed_prod1_all_1            [waaagh:28         ] after current pick
+    694    production2_s1               #133  res_ork_unitcostreduction_prod2_1              [waaagh:28         ] would start (next pass)
+    694    production2_s1               #92   res_ork_beastsnaggas_ap_1                      [waaagh:28         ] after current pick
+    2536   production3_s1               #103  res_ork_construction_price_reduced_1           [                  ] would start (next pass)
+    2536   production3_s1               #111  res_ork_mekvehicles_armor_1                    [                  ] after current pick
+    2536   production3_s1               #108  res_ork_gunwagon_health_1                      [waaagh:40         ] after current pick
+    2536   production3_s1               #120  res_ork_selfheal_vehicle_1                     [waaagh:40         ] after current pick

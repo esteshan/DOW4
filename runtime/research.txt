@@ -1,0 +1,10 @@
+slot 6  research buildings 1  researched 0 | self-check ok (records 10/10 own EntityId; option names 5/5; progress 11/11 own entity)
+
+bdg_ork_production1_s1  entity 515 @0x2F674F7E0
+  researching res_ork_shoota_strength_1 23.6/90.0
+  researching res_ork_choppa_toughness_1 0.0/90.0
+  #101  res_ork_choppa_toughness_1                     visible    90s [waaagh:0] RESEARCHING
+  #121  res_ork_shoota_strength_1                      visible    90s [waaagh:0] RESEARCHING
+  #134  res_ork_veterancy_basicboys_1                  visible   150s [waaagh:28]
+  #131  res_ork_unitcostreduction_prod1_advanced_1     visible   150s [waaagh:28]
+  #119  res_ork_productionspeed_prod1_all_1            visible   150s [waaagh:28]

@@ -1,0 +1,20 @@
+slot 6  tick 2879  producers 2 | self-check ok (producers 14/14 own _entityId; options 68/68 resolved; progress 2/2 option+identifier+producer)
+
+bdg_ork_hq_s1  entity 342  provider 6  slots 1 available 1
+  producing unit_ork_shootaboy_shoota_default (option 30) progress 122 / mature time 240.0
+  #24        unit_ork_bbossuniq_default                   visible    pop 0   [req:375 power:20 waaagh:10] LIMITED
+  #25        unit_ork_bbosssquiguniq_default              visible    pop 0   [req:550 power:40 waaagh:18] LIMITED
+  #26        unit_ork_warbossuniq_default                 visible    pop 0   [req:400 power:30 waaagh:18] LIMITED
+  #27        unit_ork_wurrboyuniq_default                 hidden     pop 5   [req:400 power:20 waaagh:18] LIMITED
+  #28        unit_ork_gretchin_blasta_default             visible    pop 5   [req:50 power:0] cheapest paid [req:50.0 power:0.0 pop:5.0]
+  #29        unit_ork_choppaboy_choppa_default            visible    pop 5   [req:160 power:0] cheapest paid [req:160.0 power:0.0 pop:5.0]
+  #30        unit_ork_shootaboy_shoota_default            visible    pop 5   [req:160 power:0] cheapest paid [req:160.0 power:0.0 pop:5.0]
+  #31        unit_ork_gorkanaut_megashoota_default        visible    pop 13  [req:800 power:100 waaagh:70]
+
+bdg_ork_production1_s1  entity 515  provider 7  slots 1 available 1
+  producing unit_ork_stormboy_choppa_default (option 34) progress 157 / mature time 240.0
+  #32        unit_ork_choppaboy_choppa_default            visible    pop 5   [req:160 power:0] cheapest paid [req:160.0 power:0.0 pop:5.0]
+  #33        unit_ork_shootaboy_shoota_default            visible    pop 5   [req:160 power:0] cheapest paid [req:160.0 power:0.0 pop:5.0]
+  #34        unit_ork_stormboy_choppa_default             visible    pop 5   [req:210 power:5] cheapest paid [req:210.0 power:5.0 pop:5.0]
+  #35        unit_ork_flashgitz_snazzgun_default          visible    pop 5   [req:250 power:25 waaagh:10]
+  #36        unit_ork_meganob_kustomshoota_default        visible    pop 7   [req:350 power:40 waaagh:18]

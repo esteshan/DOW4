@@ -1,0 +1,6 @@
+error: no live unit has unit id or entity id 999999
+unit 999999  entity 0  
+upgrades installed: []
+upgrades in progress: []
+weapons: []
+abilities: []
