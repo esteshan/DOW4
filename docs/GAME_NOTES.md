@@ -112,7 +112,7 @@ Everything here was read from the game's own code (dump.cs, the live reader, dis
 - Transport: `KingArt.Networking.Client` wraps `Lidgren.Network.NetClient` (UDP) to a `_host`/`_port` with a `_transferToken`; commands carry `_nextSeqID`. Server side exists as `GameSessionHost` / `ServerNetSessionDataControl` (a session host/relay, not a peer-to-peer mesh). Lobby/matchmaking backend is `KingArt.BasisServer` (SignalR/HTTP; `Player`, `Slot`, `ServerClaim`), Steam via `KingArt.PlatformToolkit.Steam`.
 - Desync detection: clients declare state checksums (`Client._declaredStates`, `IClientStateChecksumProvider`, `Validation.Fletcher32Checksum`); the server's `SessionStateVerification` finds a consensus (`_consensusTick`, `_consensusChecksum`) and sends `AsyncServerErrorMessage` (`AsyncTick`, `EndTick`) to the odd one out.
 - Lag handling: `RemoteCommandHandler._syncFsm` with states in-sync / recovery-chance / not-synced / waiting-for-speedup / disconnected; playback uses `AdaptiveVariableDelayPlaybackPolicy` (input delay `_targetDelay`/`_minDelay`, catch-up `_maxSpeedBonus`).
-- `ActionLauncher.Add` changes simulation state outside the command stream. The existing automation hook is on `LocalCommandHandler.Update`; other handler paths have not been implemented or verified.
+- `ActionLauncher.Add` changes simulation state outside the command stream. The automation hook resolves the current handler's own `Update(Single, Boolean)`; this path has not been verified in-game.
 - Seen live (2026-12-06 ~02:46Z): a skirmish on `HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01` with `ScenarioType` 11 (Singleplayer + Multiplayer + Skirmish) ran on **`RemoteCommandHandler`**. Automation and the ENEMY snapshot reported a command-handler rejection. The reader log recorded zero sends for that battle.
 
 ## Scenario and mode
@@ -284,4 +284,8 @@ Read with `dow4-disasm`. The `ComputeTick` type order was resolved read-only fro
 
 ## Reader change (2026-12-05)
 
-At the user's request, feature checks on Battle._commandHandler and the human-operator count were removed, along with the corresponding statistics filter. This changes reader behavior only; it establishes no new fact about the game's command dispatch. LocalCommandHandler.Update is still the hook target. No new live behavior was tested.
+At the user's request, feature checks on Battle._commandHandler and the human-operator count were removed, along with the corresponding statistics filter. This changes reader behavior only; it establishes no new fact about the game's command dispatch. The hook now resolves the live handler class and verifies its Update RVA. No new live behavior was tested.
+
+## Error-report declarations for manual handoff (2026-12-05)
+
+`AsyncServerErrorMessage` declares Token, EndTick and AsyncTick (runtime/dump.cs:571456-571464). `BugReportService.CreateDebugSnapshotForAsync` takes asyncPath, replayPath and performancePath and declares helpers for screenshot, log, save, async dump, battle plan and metadata (runtime/dump.cs:642340-642359). `SnapshotItem` declares session/scenario/slot/mission/faction metadata (642385-642418). These are declarations only; the exact report payload and UI wording have not been inspected or verified.

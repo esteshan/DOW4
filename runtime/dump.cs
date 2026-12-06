@@ -1214,6 +1214,7 @@ class Evereal.VideoCapture.CaptureBase : UnityEngine.MonoBehaviour
     System.Boolean transparent; // 0x78
     System.Boolean verticalFlip; // 0x79
     System.Boolean horizontalFlip; // 0x7A
+    System.Boolean offlineRender; // 0x7B
     System.Boolean screenBlitter; // 0x7C
     Evereal.VideoCapture.ResolutionPreset resolutionPreset; // 0x80
     Evereal.VideoCapture.CubemapFaceSize cubemapFaceSize; // 0x84
@@ -1435,6 +1436,7 @@ class Evereal.VideoCapture.EncoderBase : UnityEngine.MonoBehaviour
     Evereal.VideoCapture.CaptureType <captureType>k__BackingField; // 0x38
     System.Boolean <captureAudio>k__BackingField; // 0x3C
     System.Boolean <captureMicrophone>k__BackingField; // 0x3D
+    System.Boolean <offlineRender>k__BackingField; // 0x3E
     Evereal.VideoCapture.ResolutionPreset <resolutionPreset>k__BackingField; // 0x40
     System.Int32 <frameWidth>k__BackingField; // 0x44
     System.Int32 <frameHeight>k__BackingField; // 0x48
@@ -1486,6 +1488,8 @@ class Evereal.VideoCapture.EncoderBase : UnityEngine.MonoBehaviour
     System.Void set_captureAudio(System.Boolean value); // RVA 0x574130
     System.Boolean get_captureMicrophone(); // RVA 0x574140
     System.Void set_captureMicrophone(System.Boolean value); // RVA 0x574150
+    System.Boolean get_offlineRender(); // RVA 0x574160
+    System.Void set_offlineRender(System.Boolean value); // RVA 0x574170
     Evereal.VideoCapture.ResolutionPreset get_resolutionPreset(); // RVA 0x574180
     System.Void set_resolutionPreset(Evereal.VideoCapture.ResolutionPreset value); // RVA 0x574190
     System.Int32 get_frameWidth(); // RVA 0x5741A0
@@ -2645,6 +2649,7 @@ class Evereal.VideoCapture.VideoCaptureManager : UnityEngine.MonoBehaviour
     System.Boolean captureAudio; // 0x48
     System.Boolean captureMicrophone; // 0x49
     System.Int32 deviceIndex; // 0x4C
+    System.Boolean offlineRender; // 0x50
     System.Boolean gpuEncoding; // 0x51
     Evereal.VideoCapture.EncoderPreset encoderPreset; // 0x54
     System.Boolean legacyGpuEncoding; // 0x58
@@ -10531,6 +10536,7 @@ class Assets.Code.UI.com.kingart.dow.ui.ViewModels.FriendListViewModel : KingArt
     KingArt.UI.DataBindingItems.MainMenuNavigation.MenuButtonViewModel _closeButton; // 0xA8
     System.Boolean _inviteRunning; // 0xB0
     KingArt.UI.DataBindingItems.FriendModule.FriendGroupContainerViewModel _onlineFriendsGroup; // 0xB8
+    KingArt.UI.DataBindingItems.FriendModule.FriendGroupContainerViewModel _offlineFriendGroup; // 0xC0
     System.String get_Id(); // RVA 0x5ABA30
     System.Boolean get_PlayUITransitionSound(); // RVA 0x52FC50
     System.Boolean get_IsLoading(); // RVA 0x57EB60
@@ -10549,6 +10555,8 @@ class Assets.Code.UI.com.kingart.dow.ui.ViewModels.FriendListViewModel : KingArt
     System.Void set_CloseButton(KingArt.UI.DataBindingItems.MainMenuNavigation.MenuButtonViewModel value); // RVA 0x5ABD90
     KingArt.UI.DataBindingItems.FriendModule.FriendGroupContainerViewModel get_OnlineFriendsGroup(); // RVA 0x587FC0
     System.Void set_OnlineFriendsGroup(KingArt.UI.DataBindingItems.FriendModule.FriendGroupContainerViewModel value); // RVA 0x5ABDC0
+    KingArt.UI.DataBindingItems.FriendModule.FriendGroupContainerViewModel get_OfflineFriendGroup(); // RVA 0x587FD0
+    System.Void set_OfflineFriendGroup(KingArt.UI.DataBindingItems.FriendModule.FriendGroupContainerViewModel value); // RVA 0x5ABDF0
     System.Void .ctor(KingArt.KaosClient.Public.IKaosManager kaosManager, KingArt.PlatformToolkit.Public.Modules.IUserModule userModule, KingArt.PlatformToolkit.Public.Modules.IFriendsModule friendsModule); // RVA 0x5ABE20
     System.Void Prepare(); // RVA 0x587A80
     System.Void Invite(); // RVA 0x5AC370
@@ -11555,6 +11563,7 @@ class Assets.Code.UI.com.kingart.dow.ui.ViewModels.MainMenuNavigationViewModel :
     System.Void set_InTransition(System.Boolean value); // RVA 0x5CEAA0
     System.Boolean get_SubButtonsVisible(); // RVA 0x5CEAD0
     System.Void set_SubButtonsVisible(System.Boolean value); // RVA 0x5CEAE0
+    System.Boolean get_IsOffline(); // RVA 0x5CEB10
     KingArt.Ui.Public.Services.IUiService get_UIService(); // RVA 0x5CEB50
     KingArt.UI.ViewModels.PartyLobbyViewModel get_PartyLobby(); // RVA 0x5CEBD0
     Assets.Code.Crusades.CrusadesManager get_CrusadesManager(); // RVA 0x5CEC60
@@ -11581,6 +11590,7 @@ class Assets.Code.UI.com.kingart.dow.ui.ViewModels.MainMenuNavigationViewModel :
     System.Void OnEnterMainMenuState(Assets.Code.UI.com.kingart.dow.ui.ViewModels.MainMenuState state, System.Boolean buttonPress, System.Boolean forceMovePlanet); // RVA 0x5D0CE0
     System.Void RefreshMainMenuButtonActiveStates(Assets.Code.UI.com.kingart.dow.ui.ViewModels.MainMenuState state); // RVA 0x5D1200
     System.Void RefreshSubMenuButtons(Assets.Code.UI.com.kingart.dow.ui.ViewModels.MainMenuState state, System.Boolean executeSelectedButton); // RVA 0x5D13E0
+    System.String GetOfflineTooltipKey(); // RVA 0x5D29C0
     System.Boolean MayStartCampaign(KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason& mainMenuButtonBlockedReason); // RVA 0x5D2A10
     KingArt.UI.DataBindingItems.MainMenuNavigation.SubMenuButtonViewModel GetSelectedSubMenuButton(); // RVA 0x5D2B80
     System.Void ExecuteSelectedSubMenuButtonOrFallback(Assets.Code.UI.com.kingart.dow.ui.ViewModels.MainMenuState state, KingArt.UI.DataBindingItems.MainMenuNavigation.SubMenuButtonViewModel selectedEntry); // RVA 0x5D2DC0
@@ -32467,6 +32477,7 @@ class Assets.Code.Campaign.CampaignStateMachine/<>c__DisplayClass70_0 : System.O
     System.Void <MovieEnter>b__0(); // RVA 0x965E10
 }
 // klass 0x3F114200  size 0x48
+struct Assets.Code.Campaign.CampaignStateMachine/<ConvertOfflineToOnlineSession>d__48 : System.ValueType
 {
     System.Int32 <>1__state; // 0x10
     System.Runtime.CompilerServices.AsyncTaskMethodBuilder <>t__builder; // 0x18
@@ -32477,6 +32488,7 @@ class Assets.Code.Campaign.CampaignStateMachine/<>c__DisplayClass70_0 : System.O
     System.Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine stateMachine); // RVA 0x554620
 }
 // klass 0x3F1143A0  size 0x48
+struct Assets.Code.Campaign.CampaignStateMachine/<ConvertOnlineToOfflineSession>d__49 : System.ValueType
 {
     System.Int32 <>1__state; // 0x10
     System.Runtime.CompilerServices.AsyncTaskMethodBuilder <>t__builder; // 0x18
@@ -32546,6 +32558,7 @@ struct Assets.Code.Campaign.CampaignStateMachine/<StartHostScenarioAsync>d__75 :
     System.Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine stateMachine); // RVA 0x554620
 }
 // klass 0x3F1146E0  size 0x50
+struct Assets.Code.Campaign.CampaignStateMachine/<StartOffline>d__45 : System.ValueType
 {
     System.Int32 <>1__state; // 0x10
     System.Runtime.CompilerServices.AsyncTaskMethodBuilder <>t__builder; // 0x18
@@ -32557,6 +32570,7 @@ struct Assets.Code.Campaign.CampaignStateMachine/<StartHostScenarioAsync>d__75 :
     System.Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine stateMachine); // RVA 0x554620
 }
 // klass 0x3F114880  size 0x50
+struct Assets.Code.Campaign.CampaignStateMachine/<StartOfflineLoadIngameSave>d__54 : System.ValueType
 {
     System.Int32 <>1__state; // 0x10
     System.Runtime.CompilerServices.AsyncTaskMethodBuilder <>t__builder; // 0x18
@@ -32700,12 +32714,16 @@ class Assets.Code.Campaign.CampaignStateMachine : System.Object
     System.Void OnPlayerLeft(KingArt.KaosClient.Public.Messages.Worldmap.WorldmapPlayerLeftMessage msg); // RVA 0x960BB0
     System.Threading.Tasks.Task UpdateEventManager(); // RVA 0x960DF0
     System.Void PrepareStateMachine(System.String campaignId, KingArt.BattleLib.Config.GameDifficulty gameDifficulty); // RVA 0x960F00
+    System.Threading.Tasks.Task StartOffline(System.String campaignId, KingArt.BattleLib.Config.GameDifficulty gameDifficulty); // RVA 0x960F90
     System.Void OnPartyJoined(KingArt.KaosClient.Public.Messages.Party.PartyJoinedMessage obj); // RVA 0x961110
     System.Void OnPartyLeft(KingArt.KaosClient.Public.Messages.Party.PartyLeftMessage msg); // RVA 0x961290
+    System.Threading.Tasks.Task ConvertOfflineToOnlineSession(); // RVA 0x961300
+    System.Threading.Tasks.Task ConvertOnlineToOfflineSession(); // RVA 0x961410
     System.Threading.Tasks.Task<System.Boolean> StartOnline(System.String hostId, System.String gameId, System.Boolean uploadCampaignState); // RVA 0x961520
     System.Void OnWorldmapConnectionClosedUnexpected(KingArt.KaosClient.Public.Messages.Worldmap.WorldmapConnectionClosedUnexpectedMessage obj); // RVA 0x9616B0
     System.Void OnPlayerReady(KingArt.KaosClient.Public.Messages.Worldmap.WorldmapPlayerReadyMessage msg); // RVA 0x9616F0
     System.Threading.Tasks.Task OnPlayerJoinedInternal(System.String userId); // RVA 0x961700
+    System.Threading.Tasks.Task StartOfflineLoadIngameSave(Assets.Code.Serialization.SaveTypes.AbstractSave save); // RVA 0x961820
     System.Threading.Tasks.Task<System.Boolean> StartOnlineLoadIngameSave(Assets.Code.Serialization.SaveTypes.AbstractSave save); // RVA 0x961990
     System.Threading.Tasks.Task<System.Boolean> SyncGameStateInternal(KingArt.KaosClient.Public.Continuous.SyncGameStateType type); // RVA 0x961AF0
     System.Threading.Tasks.Task<System.Boolean> NotifyClientLoaded(); // RVA 0x961C20
@@ -33076,6 +33094,7 @@ interface Assets.Code.Campaign.CampaignEventManager.ICampaignEventManager
     System.Void SendEvent(Assets.Code.Campaign.CampaignStateMachine.CampaignEvents evt, System.Object[] eventData); // RVA 0x3A7CF0
 }
 // klass 0x39375D40  size 0x18
+class Assets.Code.Campaign.CampaignEventManager.OfflineCampaignEventManager : System.Object
 {
     KingArt.GameCore.StateMachine.SimpleGenericStateMachine<Assets.Code.Campaign.CampaignStateMachine.CampaignState,Assets.Code.Campaign.CampaignStateMachine.CampaignEvents> _stateMachine; // 0x10
     System.Void .ctor(KingArt.GameCore.StateMachine.SimpleGenericStateMachine<Assets.Code.Campaign.CampaignStateMachine.CampaignState,Assets.Code.Campaign.CampaignStateMachine.CampaignEvents> stateMachine); // RVA 0x550C50
@@ -40623,6 +40642,7 @@ class KingArt.UI.ViewModels.InGameHudViewModel : KingArt.Ui.Public.MVVM.WindowVi
     Assets.Code.UI.com.kingart.dow.ui.DataBindingItems.InGameHud.TimerDisplayViewModel _timerDisplay; // 0x118
     Assets.Code.UI.com.kingart.dow.ui.DataBindingItems.InGameHud.LastStandDisplayViewModel _lastStandDisplay; // 0x120
     KingArt.UI.DataBindingItems.InGameHud.ScriptingVariablesModuleViewModel _scriptingVariablesModuleViewModel; // 0x128
+    KingArt.UI.DataBindingItems.InGameHud.OnlineOfflineHUDViewModel _onlineOfflineHUD; // 0x130
     Assets.Code.UI.com.kingart.dow.ui.DataBindingItems.InGameHud.InfoTextDisplayViewModel _infoTextDisplayViewModel; // 0x138
     UnityEngine.RectTransform _unitCarScrollingViewTransform; // 0x140
     System.Single _lastUnitBarWidth; // 0x148
@@ -40735,6 +40755,8 @@ class KingArt.UI.ViewModels.InGameHudViewModel : KingArt.Ui.Public.MVVM.WindowVi
     System.Void set_LastStandDisplay(Assets.Code.UI.com.kingart.dow.ui.DataBindingItems.InGameHud.LastStandDisplayViewModel value); // RVA 0xA3BC70
     KingArt.UI.DataBindingItems.InGameHud.ScriptingVariablesModuleViewModel get_ScriptingVariablesModuleViewModel(); // RVA 0x5D7B40
     System.Void set_ScriptingVariablesModuleViewModel(KingArt.UI.DataBindingItems.InGameHud.ScriptingVariablesModuleViewModel value); // RVA 0xA3BCA0
+    KingArt.UI.DataBindingItems.InGameHud.OnlineOfflineHUDViewModel get_OnlineOfflineHUD(); // RVA 0x5AA000
+    System.Void set_OnlineOfflineHUD(KingArt.UI.DataBindingItems.InGameHud.OnlineOfflineHUDViewModel value); // RVA 0xA3BCD0
     Assets.Code.UI.com.kingart.dow.ui.DataBindingItems.InGameHud.InfoTextDisplayViewModel get_InfoTextDisplayViewModel(); // RVA 0x5D7BB0
     System.Void set_InfoTextDisplayViewModel(Assets.Code.UI.com.kingart.dow.ui.DataBindingItems.InGameHud.InfoTextDisplayViewModel value); // RVA 0xA3BD00
     UnityEngine.RectTransform get_UnitCarScrollingViewTransform(); // RVA 0x5AA080
@@ -40952,6 +40974,7 @@ class KingArt.UI.ViewModels.InGameParticipatingPlayersInfoViewModel : KingArt.Ui
     System.Boolean _isHover; // 0x60
     System.Boolean _isPartyHover; // 0x61
     System.Boolean _minimized; // 0x62
+    System.Boolean _offlinePublic; // 0x63
     KingArt.Application.ILoadingManager _loadingManager; // 0x68
     Assets.Code.GameSetupService _gameSetupService; // 0x70
     System.Single _timePartyHover; // 0x78
@@ -40974,6 +40997,8 @@ class KingArt.UI.ViewModels.InGameParticipatingPlayersInfoViewModel : KingArt.Ui
     System.Void set_IsPartyHover(System.Boolean value); // RVA 0xA483B0
     System.Boolean get_Minimized(); // RVA 0xA1CF70
     System.Void set_Minimized(System.Boolean value); // RVA 0xA483E0
+    System.Boolean get_Offline(); // RVA 0xA1CFB0
+    System.Void set_Offline(System.Boolean value); // RVA 0xA48430
     KingArt.Application.ILoadingManager get_LoadingManager(); // RVA 0xA48460
     Assets.Code.GameSetupService get_GameSetupService(); // RVA 0xA484E0
     System.Void .ctor(KingArt.PlatformToolkit.Public.Modules.IUserModule userModule, KingArt.KaosClient.Public.IKaosManager kaosManager); // RVA 0xA48560
@@ -42932,6 +42957,7 @@ class KingArt.UI.ViewModels.PartyLobbyViewModel : KingArt.Ui.Public.MVVM.WindowV
     System.Boolean ServerRequest; // 0x16A
     System.Boolean _isBusy; // 0x16B
     System.Boolean _inLobby; // 0x16C
+    System.Boolean _offlinePublic; // 0x16D
     Assets.Code.UI.com.kingart.dow.ui.ViewModels.FriendListViewModel _friendListViewModel; // 0x170
     System.String partyHostUserId; // 0x178
     System.Boolean _rootLoaded; // 0x180
@@ -43005,6 +43031,8 @@ class KingArt.UI.ViewModels.PartyLobbyViewModel : KingArt.Ui.Public.MVVM.WindowV
     System.Void set_IsWaitingForResponse(System.Boolean value); // RVA 0xA988C0
     System.Boolean get_InLobby(); // RVA 0xA988F0
     System.Void set_InLobby(System.Boolean value); // RVA 0xA98900
+    System.Boolean get_Offline(); // RVA 0xA05890
+    System.Void set_Offline(System.Boolean value); // RVA 0xA98930
     Assets.Code.UI.com.kingart.dow.ui.ViewModels.FriendListViewModel get_FriendListViewModel(); // RVA 0x59D540
     System.Void set_FriendListViewModel(Assets.Code.UI.com.kingart.dow.ui.ViewModels.FriendListViewModel value); // RVA 0xA98960
     System.Void .ctor(KingArt.KaosClient.Public.IKaosManager kaosManager, KingArt.PlatformToolkit.Public.Modules.IUserModule userModule, KingArt.PlatformToolkit.Public.Modules.IFriendsModule friendsModule, Assets.Code.GameSetupService gameSetupService); // RVA 0xA98990
@@ -43996,6 +44024,7 @@ class KingArt.UI.ViewModels.SessionStateModuleViewModel : KingArt.UI.ViewModels.
     Assets.Code.GameSetupService _gameSetupService; // 0x130
     KingArt.Localization.Public.ILocalizationService _localizationService; // 0x138
     System.Boolean _matchmakingRunning; // 0x140
+    System.Boolean _offline; // 0x141
     System.Boolean _inParty; // 0x142
     System.Boolean _inLobby; // 0x143
     System.Boolean _preParty; // 0x144
@@ -44025,6 +44054,7 @@ class KingArt.UI.ViewModels.SessionStateModuleViewModel : KingArt.UI.ViewModels.
     System.Boolean _isPartyHost; // 0x1C3
     System.Boolean _inAnimation; // 0x1C4
     System.Boolean _authInProgress; // 0x1C5
+    System.Boolean _offlinePublic; // 0x1C6
     System.Boolean _gameStateInfoContainerActive; // 0x1C7
     System.Boolean _specialButtonHighlightActive; // 0x1C8
     System.Boolean _hoverRaycastTargetActive; // 0x1C9
@@ -44091,6 +44121,8 @@ class KingArt.UI.ViewModels.SessionStateModuleViewModel : KingArt.UI.ViewModels.
     System.Void set_InAnimation(System.Boolean value); // RVA 0xAB7FA0
     System.Boolean get_AuthInProgress(); // RVA 0xAB7FD0
     System.Void set_AuthInProgress(System.Boolean value); // RVA 0xAB7FE0
+    System.Boolean get_Offline(); // RVA 0xAB8010
+    System.Void set_Offline(System.Boolean value); // RVA 0xAB8020
     System.Boolean get_GameStateInfoContainerActive(); // RVA 0xAB8050
     System.Void set_GameStateInfoContainerActive(System.Boolean value); // RVA 0xAB8060
     System.Boolean get_SpecialButtonHighlightActive(); // RVA 0x62E3D0
@@ -44120,6 +44152,7 @@ class KingArt.UI.ViewModels.SessionStateModuleViewModel : KingArt.UI.ViewModels.
     System.Void UpdateButtons(KingArt.GameCore.Services.UpdateInfo updateInfo); // RVA 0xAB94F0
     System.Void UpdateAnimationState(); // RVA 0xAB9610
     System.Void UpdateConnectionState(); // RVA 0xAB9660
+    System.Void RefreshOfflineState(); // RVA 0xAB97F0
     System.Void UpdateLobbyControls(); // RVA 0xAB99C0
     System.Void UpdateInteractionState(); // RVA 0xAB9A20
     System.Void ResetAction(); // RVA 0xAB9AB0
@@ -45353,6 +45386,7 @@ enum KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason 
     KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason UnsupportedInVersion; // const
     KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason NotAvailableInCoopCampaign; // const
     KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason MaintenanceActive; // const
+    KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason Offline; // const
     KingArt.UI.DataBindingItems.MainMenuNavigation.MainMenuButtonBlockedReason NotAvailableInCampaign; // const
 }
 // klass 0x38B34B80  size 0x168
@@ -46392,6 +46426,7 @@ class KingArt.UI.DataBindingItems.InGameHud.MiniMapRallyPointViewModel : KingArt
     System.Void Update(KingArt.GameCore.Services.UpdateInfo updateInfo); // RVA 0xAF2340
 }
 // klass 0x39379B70  size 0xC8
+class KingArt.UI.DataBindingItems.InGameHud.OnlineOfflineHUDViewModel : KingArt.Utils.ObservableValues.ExternallyInvokedNotifyPropertyChanged
 {
     System.Boolean _showFps; // 0x20
     System.String _fps; // 0x28
@@ -159328,6 +159363,7 @@ class Internal.Cryptography.ErrorCode : System.Object
     System.Int32 CERTSRV_E_WEAK_SIGNATURE_OR_KEY; // const
     System.Int32 CRYPT_E_NO_REVOCATION_CHECK; // const
     System.Int32 CRYPT_E_NOT_FOUND; // const
+    System.Int32 CRYPT_E_REVOCATION_OFFLINE; // const
     System.Int32 CRYPT_E_REVOKED; // const
     System.Int32 CRYPT_E_SIGNER_NOT_FOUND; // const
     System.Int32 E_POINTER; // const
@@ -205457,6 +205493,7 @@ enum System.IO.FileAttributes : System.Enum
     System.IO.FileAttributes SparseFile; // const
     System.IO.FileAttributes ReparsePoint; // const
     System.IO.FileAttributes Compressed; // const
+    System.IO.FileAttributes Offline; // const
     System.IO.FileAttributes NotContentIndexed; // const
     System.IO.FileAttributes Encrypted; // const
     System.IO.FileAttributes IntegrityStream; // const
@@ -221006,10 +221043,13 @@ class UnityEngine.Rendering.HighDefinition.Hair : UnityEngine.Rendering.HighDefi
     UnityEngine.Texture3D m_HairLongitudinalScatteringLUT; // 0x28
     System.Void .ctor(); // RVA 0x4FBA90
     System.Void Build(UnityEngine.Rendering.HighDefinition.HDRenderPipeline renderPipeline); // RVA 0x513BA60
+    System.Void BuildOffline(System.Collections.Generic.List<UnityEngine.RenderTexture>& generatedResourceList); // RVA 0x513BBD0
     System.Void Cleanup(); // RVA 0x513BE30
     System.Void RenderInit(UnityEngine.Rendering.CommandBuffer cmd); // RVA 0x513BE80
     System.Void Bind(UnityEngine.Rendering.CommandBuffer cmd); // RVA 0x513BEB0
     static System.Void .cctor(); // RVA 0x513C200
+    static UnityEngine.RenderTexture <BuildOffline>g__GetTemporaryHairMaterialRT|12_0(UnityEngine.RenderTextureDescriptor baseDescriptor, System.String name, UnityEngine.Experimental.Rendering.GraphicsFormat format); // RVA 0x513C270
+    static System.Void <BuildOffline>g__ComputeHairLookUpTable|12_1(System.String kernelName, UnityEngine.RenderTexture resource, UnityEngine.Rendering.HighDefinition.Hair.<>c__DisplayClass12_0& ); // RVA 0x513C370
 }
 // klass 0x35A4D050  size 0x120
 struct UnityEngine.Rendering.HighDefinition.IBLFilterBSDF/PlanarTextureFilteringParameters : System.ValueType
@@ -221471,6 +221511,7 @@ class UnityEngine.Rendering.HighDefinition.RenderPipelineMaterial : UnityEngine.
 {
     System.Boolean IsDefferedMaterial(); // RVA 0x524F70
     System.Void Build(UnityEngine.Rendering.HighDefinition.HDRenderPipeline renderPipeline); // RVA 0x4FBA90
+    System.Void BuildOffline(System.Collections.Generic.List<UnityEngine.RenderTexture>& resourceList); // RVA 0x4FBA90
     System.Void Cleanup(); // RVA 0x4FBA90
     System.Void RenderInit(UnityEngine.Rendering.CommandBuffer cmd); // RVA 0x4FBA90
     System.Void Bind(UnityEngine.Rendering.CommandBuffer cmd); // RVA 0x4FBA90
@@ -335371,6 +335412,7 @@ enum System.Security.Cryptography.X509Certificates.X509ChainStatusFlags : System
     System.Security.Cryptography.X509Certificates.X509ChainStatusFlags CtlNotTimeValid; // const
     System.Security.Cryptography.X509Certificates.X509ChainStatusFlags CtlNotSignatureValid; // const
     System.Security.Cryptography.X509Certificates.X509ChainStatusFlags CtlNotValidForUsage; // const
+    System.Security.Cryptography.X509Certificates.X509ChainStatusFlags OfflineRevocation; // const
     System.Security.Cryptography.X509Certificates.X509ChainStatusFlags NoIssuanceChainPolicy; // const
     System.Security.Cryptography.X509Certificates.X509ChainStatusFlags ExplicitDistrust; // const
     System.Security.Cryptography.X509Certificates.X509ChainStatusFlags HasNotSupportedCriticalExtension; // const
@@ -335436,6 +335478,7 @@ enum System.Security.Cryptography.X509Certificates.X509RevocationMode : System.E
     System.Int32 value__; // 0x10
     System.Security.Cryptography.X509Certificates.X509RevocationMode NoCheck; // const
     System.Security.Cryptography.X509Certificates.X509RevocationMode Online; // const
+    System.Security.Cryptography.X509Certificates.X509RevocationMode Offline; // const
 }
 // klass 0x280854160  size 0x14
 enum System.Security.Cryptography.X509Certificates.X509SubjectKeyIdentifierHashAlgorithm : System.Enum
@@ -356339,6 +356382,8 @@ class Pros.Api.Telemetry.TelemetryPack : System.Object
     Google.Protobuf.ByteString data_; // 0x28
     System.Int32 EventGenerationFieldNumber; // const
     System.Int32 eventGeneration_; // 0x30
+    System.Int32 OfflineContextFieldNumber; // const
+    Pros.Api.Telemetry.OfflineContext offlineContext_; // 0x38
     static Google.Protobuf.MessageParser<Pros.Api.Telemetry.TelemetryPack> get_Parser(); // RVA 0x42DF0E0
     static Google.Protobuf.Reflection.MessageDescriptor get_Descriptor(); // RVA 0x42DF120
     Google.Protobuf.Reflection.MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor(); // RVA 0x42DF120
@@ -356353,6 +356398,8 @@ class Pros.Api.Telemetry.TelemetryPack : System.Object
     System.Void set_Data(Google.Protobuf.ByteString value); // RVA 0x2E42700
     System.Int32 get_EventGeneration(); // RVA 0x5CDC70
     System.Void set_EventGeneration(System.Int32 value); // RVA 0x5CDC80
+    Pros.Api.Telemetry.OfflineContext get_OfflineContext(); // RVA 0x5470D0
+    System.Void set_OfflineContext(Pros.Api.Telemetry.OfflineContext value); // RVA 0x5470E0
     System.Boolean Equals(System.Object other); // RVA 0x42DF570
     System.Boolean Equals(Pros.Api.Telemetry.TelemetryPack other); // RVA 0x42DF6A0
     System.Int32 GetHashCode(); // RVA 0x42DF7B0
@@ -356366,24 +356413,40 @@ class Pros.Api.Telemetry.TelemetryPack : System.Object
     static System.Void .cctor(); // RVA 0x42E0140
 }
 // klass 0x38D55220  size 0x14
+enum Pros.Api.Telemetry.OfflineContext/OfflineContextDataOneofCase : System.Enum
 {
     System.Int32 value__; // 0x10
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase None; // const
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase UserContextData; // const
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase ServerContextData; // const
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase UserIdentity; // const
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase ToolContextData; // const
 }
 // klass 0x39375EE0  size 0x10
+class Pros.Api.Telemetry.OfflineContext/<>c : System.Object
 {
+    static Pros.Api.Telemetry.OfflineContext.<>c <>9; // 0x0
     static System.Void .cctor(); // RVA 0x42E1A70
     System.Void .ctor(); // RVA 0x4FBA90
+    Pros.Api.Telemetry.OfflineContext <.cctor>b__44_0(); // RVA 0x42E1AF0
 }
 // klass 0x38D55010  size 0x28
+class Pros.Api.Telemetry.OfflineContext : System.Object
 {
+    static Google.Protobuf.MessageParser<Pros.Api.Telemetry.OfflineContext> _parser; // 0x0
     Google.Protobuf.UnknownFieldSet _unknownFields; // 0x10
     System.Int32 UserContextDataFieldNumber; // const
     System.Int32 ServerContextDataFieldNumber; // const
     System.Int32 UserIdentityFieldNumber; // const
     System.Int32 ToolContextDataFieldNumber; // const
+    System.Object offlineContextData_; // 0x18
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase offlineContextDataCase_; // 0x20
+    static Google.Protobuf.MessageParser<Pros.Api.Telemetry.OfflineContext> get_Parser(); // RVA 0x42E02F0
     static Google.Protobuf.Reflection.MessageDescriptor get_Descriptor(); // RVA 0x42E0330
     Google.Protobuf.Reflection.MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor(); // RVA 0x42E0330
     System.Void .ctor(); // RVA 0x4FBA90
+    System.Void .ctor(Pros.Api.Telemetry.OfflineContext other); // RVA 0x42E03A0
+    Pros.Api.Telemetry.OfflineContext Clone(); // RVA 0x42E0750
     Hydra.Api.Infrastructure.Context.UserContextData get_UserContextData(); // RVA 0x42E0790
     System.Void set_UserContextData(Hydra.Api.Infrastructure.Context.UserContextData value); // RVA 0x42E07D0
     Hydra.Api.Infrastructure.Context.ServerContextData get_ServerContextData(); // RVA 0x42E0830
@@ -356392,12 +356455,16 @@ class Pros.Api.Telemetry.TelemetryPack : System.Object
     System.Void set_UserIdentity(System.String value); // RVA 0x2E3C920
     Hydra.Api.Infrastructure.Context.ToolContextData get_ToolContextData(); // RVA 0x42E0870
     System.Void set_ToolContextData(Hydra.Api.Infrastructure.Context.ToolContextData value); // RVA 0x42E08B0
+    Pros.Api.Telemetry.OfflineContext.OfflineContextDataOneofCase get_OfflineContextDataCase(); // RVA 0x523700
+    System.Void ClearOfflineContextData(); // RVA 0x2E3CBA0
     System.Boolean Equals(System.Object other); // RVA 0x42E0910
+    System.Boolean Equals(Pros.Api.Telemetry.OfflineContext other); // RVA 0x42E0940
     System.Int32 GetHashCode(); // RVA 0x42E0BE0
     System.String ToString(); // RVA 0x2E31F40
     System.Void WriteTo(Google.Protobuf.CodedOutputStream output); // RVA 0x2E31F70
     System.Void pb::Google.Protobuf.IBufferMessage.InternalWriteTo(Google.Protobuf.WriteContext& output); // RVA 0x42E0D70
     System.Int32 CalculateSize(); // RVA 0x42E1030
+    System.Void MergeFrom(Pros.Api.Telemetry.OfflineContext other); // RVA 0x42E1240
     System.Void MergeFrom(Google.Protobuf.CodedInputStream input); // RVA 0x2E32370
     System.Void pb::Google.Protobuf.IBufferMessage.InternalMergeFrom(Google.Protobuf.ParseContext& input); // RVA 0x42E1730
     static System.Void .cctor(); // RVA 0x42E1970
@@ -392527,6 +392594,7 @@ enum Pros.Sdk.Enums.MessageType : System.Enum
 enum Pros.Sdk.Enums.OnlineState : System.Enum
 {
     System.Int32 value__; // 0x10
+    Pros.Sdk.Enums.OnlineState Offline; // const
     Pros.Sdk.Enums.OnlineState Online; // const
 }
 // klass 0x32189690  size 0x10
@@ -440866,6 +440934,7 @@ struct Steamworks.TimedTrialStatus_t : System.ValueType
 {
     System.Int32 k_iCallback; // const
     Steamworks.AppId_t m_unAppID; // 0x10
+    System.Boolean m_bIsOffline; // 0x14
     System.UInt32 m_unSecondsAllowed; // 0x18
     System.UInt32 m_unSecondsPlayed; // 0x1C
 }
@@ -442710,6 +442779,7 @@ enum Steamworks.EFriendRelationship : System.Enum
 enum Steamworks.EPersonaState : System.Enum
 {
     System.Int32 value__; // 0x10
+    Steamworks.EPersonaState k_EPersonaStateOffline; // const
     Steamworks.EPersonaState k_EPersonaStateOnline; // const
     Steamworks.EPersonaState k_EPersonaStateBusy; // const
     Steamworks.EPersonaState k_EPersonaStateAway; // const
@@ -442798,6 +442868,7 @@ enum Steamworks.EPersonaChange : System.Enum
     Steamworks.EPersonaChange k_EPersonaChangeName; // const
     Steamworks.EPersonaChange k_EPersonaChangeStatus; // const
     Steamworks.EPersonaChange k_EPersonaChangeComeOnline; // const
+    Steamworks.EPersonaChange k_EPersonaChangeGoneOffline; // const
     Steamworks.EPersonaChange k_EPersonaChangeGamePlayed; // const
     Steamworks.EPersonaChange k_EPersonaChangeGameServer; // const
     Steamworks.EPersonaChange k_EPersonaChangeAvatar; // const
@@ -444310,6 +444381,7 @@ enum Steamworks.EDurationControlOnlineState : System.Enum
 {
     System.Int32 value__; // 0x10
     Steamworks.EDurationControlOnlineState k_EDurationControlOnlineState_Invalid; // const
+    Steamworks.EDurationControlOnlineState k_EDurationControlOnlineState_Offline; // const
     Steamworks.EDurationControlOnlineState k_EDurationControlOnlineState_Online; // const
     Steamworks.EDurationControlOnlineState k_EDurationControlOnlineState_OnlineHighPri; // const
 }
@@ -444323,6 +444395,7 @@ enum Steamworks.EGameSearchErrorCode_t : System.Enum
     Steamworks.EGameSearchErrorCode_t k_EGameSearchErrorCode_Failed_Not_Lobby_Leader; // const
     Steamworks.EGameSearchErrorCode_t k_EGameSearchErrorCode_Failed_No_Host_Available; // const
     Steamworks.EGameSearchErrorCode_t k_EGameSearchErrorCode_Failed_Search_Params_Invalid; // const
+    Steamworks.EGameSearchErrorCode_t k_EGameSearchErrorCode_Failed_Offline; // const
     Steamworks.EGameSearchErrorCode_t k_EGameSearchErrorCode_Failed_NotAuthorized; // const
     Steamworks.EGameSearchErrorCode_t k_EGameSearchErrorCode_Failed_Unknown_Error; // const
 }
@@ -444483,6 +444556,7 @@ enum Steamworks.ESteamNetConnectionEnd : System.Enum
     Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_AppException_Generic; // const
     Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_AppException_Max; // const
     Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_Local_Min; // const
+    Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_Local_OfflineMode; // const
     Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_Local_ManyRelayConnectivity; // const
     Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_Local_HostedServerPrimaryRelay; // const
     Steamworks.ESteamNetConnectionEnd k_ESteamNetConnectionEnd_Local_NetworkConfig; // const
@@ -556541,6 +556615,7 @@ enum UnityEngine.StateInfoIndex : System.Enum
 enum UnityEngine.AnimatorRecorderMode : System.Enum
 {
     System.Int32 value__; // 0x10
+    UnityEngine.AnimatorRecorderMode Offline; // const
     UnityEngine.AnimatorRecorderMode Playback; // const
     UnityEngine.AnimatorRecorderMode Record; // const
 }
@@ -570400,6 +570475,7 @@ enum KingArt.Networking.SessionStatus : System.Enum
 {
     System.Int32 value__; // 0x10
     KingArt.Networking.SessionStatus Undefined; // const
+    KingArt.Networking.SessionStatus Offline; // const
     KingArt.Networking.SessionStatus Initializing; // const
     KingArt.Networking.SessionStatus Unused; // const
     KingArt.Networking.SessionStatus Loading; // const
@@ -599141,6 +599217,7 @@ class <Module>
 enum KingArt.GameLib.GameState : System.Enum
 {
     System.Int32 value__; // 0x10
+    KingArt.GameLib.GameState Offline; // const
     KingArt.GameLib.GameState Local; // const
     KingArt.GameLib.GameState LocalPlaying; // const
     KingArt.GameLib.GameState Remote; // const
@@ -614368,6 +614445,7 @@ class KingArt.PlatformToolkit.Steam.FriendsModule : System.Object
     System.Void RaiseInvite(System.String inviteData); // RVA 0x3A49C00
 }
 // klass 0x3EDC5D60  size 0x28
+class KingArt.PlatformToolkit.Steam.OfflineStorageModule : KingArt.PlatformToolkit.Internal.DefaultModules.FileSystemStorageModule
 {
     System.IO.DirectoryInfo get_StorageDirectory(); // RVA 0x3A48080
     System.Void .ctor(KingArt.PlatformToolkit.Public.Settings.IPlatformSettings settings, KingArt.PlatformToolkit.Public.Controls.IStorageControl storageControl); // RVA 0x3A49C30

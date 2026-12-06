@@ -218,6 +218,12 @@ Read this at the start of a session. "Verified" means checked programmatically i
 
 ## User-requested restriction removal (2026-12-05)
 
-Removed handler/human-count checks from all five automation features, the main-thread queue drain, enemy snapshots and statistics filtering. Related wording and obsolete patch material were removed. The existing LocalCommandHandler.Update hook is unchanged; support for other handlers remains unverified. No injection or live action was performed for this change.
+Removed handler/human-count checks from all five automation features, the main-thread queue drain, enemy snapshots and statistics filtering. Related wording and obsolete patch material were removed. The hook now resolves the live handler class and verifies its Update RVA; support for other handlers remains unverified in-game. No injection or live action was performed for this change.
 
 Validation: `cargo build --release` succeeded without warnings; `cargo test --release` passed 19 tests (14 reader, 5 injector). A final search found no requested wording in project/runtime text outside dependency and build directories. The new DLL was not injected.
+
+## Live handler hook (2026-12-05)
+
+The hook follows Battle.Instance -> _commandHandler -> actual class, resolves Update(Single, Boolean), and checks that class's metadata RVA. Reset disables the active hook, retains stable per-target originals, clears all queued actions and permits fresh resolution on the next install. Automation features and enemy snapshots require a local operator, retaining the existing battle and slot checks. Action construction and all send functions are byte-for-byte unchanged.
+
+A synthetic MinHook lifecycle regression test reproduced the pre-change reset bug. The user then said "dont do any testing"; no further test runs or mission/network tests were performed, and the build was not injected. Release compilation succeeded. The added regression test has not been rerun after the fix.

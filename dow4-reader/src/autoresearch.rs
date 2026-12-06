@@ -87,7 +87,7 @@ fn selected_entities(sh: &Shared, operator: usize) -> Vec<i64> {
 /// valid candidate (ignores the on/off switch; every other rule applies) and the building is
 /// not selected.
 pub fn tick(sh: &Shared, enabled: bool, test: Option<(i64, i64)>) {
-    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0) else { return };
+    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0 && p.operator != 0) else { return };
     let rs = crate::research::build_snapshot(sh, p.slot);
     let scan = crate::dossier::autocast_scan(sh, p.slot, p.slot_obj);
     let reserve_req = sh.autoresearch_reserve_req.load(Ordering::Relaxed) as f32;

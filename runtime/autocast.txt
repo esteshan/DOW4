@@ -1,12 +1,9 @@
-units 3  abilities 10  auto-capable 4  auto-cast on 0  | command handler KingArt.GameLib.Control.RemoteCommandHandler  human operators 6
+units 2  abilities 7  auto-capable 3  auto-cast on 3  | command handler KingArt.GameLib.Control.RemoteCommandHandler  human operators 6
 slot allowed auto-ability tags: []
-  540    unit_ork_choppaboy_choppa_default      abi_com_general_unit_heal                    Aid            tag Healing (4)            auto -                              n/a
-  540    unit_ork_choppaboy_choppa_default      abi_com_retreat                              Retreat        tag Retreat (7)            auto -                              n/a
-  540    unit_ork_choppaboy_choppa_default      abi_ork_general_unit_reinforcement           Aid            tag Reinforce (8)          auto general_reinforce              off
-  311    unit_ork_gretchin_blasta_default       abi_com_general_unit_heal                    Aid            tag Healing (4)            auto -                              n/a
-  311    unit_ork_gretchin_blasta_default       abi_com_retreat                              Retreat        tag Retreat (7)            auto -                              n/a
-  311    unit_ork_gretchin_blasta_default       abi_ork_general_unit_reinforcement           Aid            tag Reinforce (8)          auto general_reinforce              off
-  311    unit_ork_gretchin_blasta_default       abi_ork_gretchin_repair                      Aid            tag Healing (4)            auto general_repair                 off
-  310    unit_ork_shootaboy_shoota_default      abi_com_general_unit_heal                    Aid            tag Healing (4)            auto -                              n/a
-  310    unit_ork_shootaboy_shoota_default      abi_com_retreat                              Retreat        tag Retreat (7)            auto -                              n/a
-  310    unit_ork_shootaboy_shoota_default      abi_ork_general_unit_reinforcement           Aid            tag Reinforce (8)          auto general_reinforce              off
+  307    unit_ork_gretchin_blasta_default       abi_com_general_unit_heal                    Aid            tag Healing (4)            auto -                              n/a
+  307    unit_ork_gretchin_blasta_default       abi_com_retreat                              Retreat        tag Retreat (7)            auto -                              n/a
+  307    unit_ork_gretchin_blasta_default       abi_ork_general_unit_reinforcement           Aid            tag Reinforce (8)          auto general_reinforce              ON
+  307    unit_ork_gretchin_blasta_default       abi_ork_gretchin_repair                      Aid            tag Healing (4)            auto general_repair                 ON
+  306    unit_ork_shootaboy_shoota_default      abi_com_general_unit_heal                    Aid            tag Healing (4)            auto -                              n/a
+  306    unit_ork_shootaboy_shoota_default      abi_com_retreat                              Retreat        tag Retreat (7)            auto -                              n/a
+  306    unit_ork_shootaboy_shoota_default      abi_ork_general_unit_reinforcement           Aid            tag Reinforce (8)          auto general_reinforce              ON

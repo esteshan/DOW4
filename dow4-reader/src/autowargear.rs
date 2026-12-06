@@ -171,7 +171,7 @@ fn selected_entities(sh: &Shared, operator: usize) -> Vec<i64> {
 /// ignoring the on/off switch and kind switches (reserve and all other rules still apply),
 /// and only if that entity is not selected.
 pub fn tick(sh: &Shared, enabled: bool, test: Option<(i64, i64)>) {
-    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0) else { return };
+    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0 && p.operator != 0) else { return };
     let ws = crate::wargear::build_snapshot(sh, p.slot);
     let scan = crate::dossier::autocast_scan(sh, p.slot, p.slot_obj);
     let reserve_req = sh.autowargear_reserve_req.load(Ordering::Relaxed) as f32;

@@ -366,7 +366,7 @@ pub fn tick(sh: &Shared, enabled: bool, test: Option<(i64, i64)>, dry: bool) {
 }
 
 fn pass(sh: &Shared, enabled: bool, test: Option<(i64, i64)>, dry: bool, st: &mut Status) -> bool {
-    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0) else { return false };
+    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0 && p.operator != 0) else { return false };
     let (Some(api), Some(ix)) = (sh.api.get(), sh.index.get()) else { return false };
     let prod = crate::production::build_snapshot(sh, p.slot);
     let scan = crate::dossier::autocast_scan(sh, p.slot, p.slot_obj);

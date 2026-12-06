@@ -33942,3 +33942,417 @@ power
 03:32:10.851Z gm: model loaded (26 unit values, 22 priors, 1 profile records)
 03:32:30.618Z battle changed: 0x20D7A23640 -> 0x0 (per-battle state cleared)
 03:32:32.261Z theme -> imperial (auto from faction)
+04:05:33.318Z overlay drawing paused (no live battle)
+04:08:04.071Z cmd_eject received
+04:08:04.071Z detached worker thread from IL2CPP
+04:08:04.071Z requesting eject
+04:08:13.787Z ==== dow4-reader 0.1.0 attached; runtime dir C:\Users\estes\gamehck\DOW4\runtime
+04:08:13.787Z graphics modules: d3d11=true d3d12=true
+04:08:13.797Z using DX11 Present hook
+04:08:13.920Z hooks applied
+04:08:13.921Z IL2CPP API resolved, GameAssembly base 0x7FFDEEBA0000
+04:08:13.921Z attached worker thread to domain 0x6CD62FC0 (thread 0x2F423B000)
+04:08:13.921Z 339 assemblies
+04:08:13.923Z indexing image Assembly-CSharp.dll (4699 classes) at 0/41776
+04:08:13.923Z indexing 0/41776: <Module>
+04:08:13.934Z theme: imperial; display 3840x2160, auto scale 2.00, ui scale 60%; fonts body=consola.ttf imperial=ENGR.TTF/OLDENGL.TTF spacemarine=CASTELAR.TTF/OLDENGL.TTF ork=impact.ttf/SHOWG.TTF necron=AGENCYB.TTF/AGENCYB.TTF admech=OCRAEXT.TTF/OLDENGL.TTF guard=STENCIL.TTF/STENCIL.TTF
+04:08:13.983Z first overlay frame rendered (Present hook live)
+04:08:13.997Z indexing 2000/41776: DeviceInformationService
+04:08:14.060Z indexing 4000/41776: DamageOverTimeActivatorInfo
+04:08:14.075Z indexing image KingArt.BattleLib.Public.dll (5404 classes) at 4699/41776
+04:08:14.107Z indexing 6000/41776: OrderFeedback
+04:08:14.143Z indexing 8000/41776: BaseTemplateStartingStructure
+04:08:14.179Z indexing 10000/41776: AttackTask
+04:08:14.181Z indexing image mscorlib.dll (2988 classes) at 10103/41776
+04:08:14.243Z indexing 12000/41776: EventCacheKey
+04:08:14.272Z indexing image Unity.RenderPipelines.HighDefinition.Runtime.dll (1391 classes) at 13091/41776
+04:08:14.295Z indexing 14000/41776: TemporalFilterParameters
+04:08:14.306Z indexing image UnityEngine.UIElementsModule.dll (1654 classes) at 14482/41776
+04:08:14.340Z indexing 16000/41776: ManagedObjectStore`1
+04:08:14.343Z indexing image Unity.Entities.dll (1253 classes) at 16136/41776
+04:08:14.375Z indexing image UnityEngine.CoreModule.dll (1144 classes) at 17389/41776
+04:08:14.396Z indexing 18000/41776: VideoCapture
+04:08:14.408Z indexing image System.Xml.dll (814 classes) at 18533/41776
+04:08:14.429Z indexing image Unity.RenderPipelines.Core.Runtime.dll (769 classes) at 19347/41776
+04:08:14.448Z indexing 20000/41776: <>c
+04:08:14.451Z indexing image Unity.InputSystem.dll (647 classes) at 20116/41776
+04:08:14.474Z indexing image System.dll (986 classes) at 20763/41776
+04:08:14.492Z indexing image System.Runtime.Serialization.dll (437 classes) at 21749/41776
+04:08:14.500Z indexing 22000/41776: PositiveIntegerDataContract
+04:08:14.509Z indexing image Pros.Services.dll (680 classes) at 22186/41776
+04:08:14.527Z indexing image Unity.Mathematics.dll (99 classes) at 22866/41776
+04:08:14.549Z indexing image Newtonsoft.Json.dll (496 classes) at 22965/41776
+04:08:14.563Z indexing image Pros.Sdk.dll (428 classes) at 23461/41776
+04:08:14.571Z indexing image System.Data.dll (240 classes) at 23889/41776
+04:08:14.576Z indexing 24000/41776: ZeroOpNode
+04:08:14.580Z indexing image System.Text.Json.dll (375 classes) at 24129/41776
+04:08:14.597Z indexing image Ionic.Zip.dll (132 classes) at 24504/41776
+04:08:14.601Z indexing image System.Core.dll (691 classes) at 24636/41776
+04:08:14.611Z indexing image Unity.Collections.dll (342 classes) at 25327/41776
+04:08:14.626Z indexing image Unity.TextMeshPro.dll (193 classes) at 25669/41776
+04:08:14.632Z indexing image KingArt.Utils.Public.dll (621 classes) at 25862/41776
+04:08:14.640Z indexing 26000/41776: UnmanagedIndexedEnumerator`1
+04:08:14.649Z indexing image GraphAndChart.dll (311 classes) at 26483/41776
+04:08:14.661Z indexing image com.rlabrecque.steamworks.net.dll (500 classes) at 26794/41776
+04:08:14.672Z indexing image Google.Protobuf.dll (316 classes) at 27294/41776
+04:08:14.680Z indexing image Plugins.RootMotion.dll (230 classes) at 27610/41776
+04:08:14.684Z indexing image KingArt.KaosClient.Public.dll (436 classes) at 27840/41776
+04:08:14.687Z indexing 28000/41776: EquipRewardsRequest
+04:08:14.692Z indexing image KingArt.SpareKit.Public.dll (197 classes) at 28276/41776
+04:08:14.699Z indexing image KingArt.Destruction.Public.dll (379 classes) at 28473/41776
+04:08:14.707Z indexing image Dow4.Crusades.Code.dll (459 classes) at 28852/41776
+04:08:14.715Z indexing image UnityUIExtensions.dll (283 classes) at 29311/41776
+04:08:14.724Z indexing image Unity.Entities.Graphics.dll (433 classes) at 29594/41776
+04:08:14.731Z indexing 30000/41776: ThreadedSparseUploaderData
+04:08:14.731Z indexing image ImPlot.NET.dll (21 classes) at 30027/41776
+04:08:14.742Z indexing image Unity.Burst.dll (96 classes) at 30048/41776
+04:08:14.753Z indexing image UnityEngine.TextCoreTextEngineModule.dll (117 classes) at 30144/41776
+04:08:14.757Z indexing image KingArt.Dow.Vfx.Code.Public.dll (196 classes) at 30261/41776
+04:08:14.762Z indexing image KingArt.Biosphere.dll (217 classes) at 30457/41776
+04:08:14.768Z indexing image UnityEngine.UI.dll (205 classes) at 30674/41776
+04:08:14.778Z indexing image Dow4.Gameplay.Buffs.Systems.dll (454 classes) at 30879/41776
+04:08:14.786Z indexing image KingArt.Ui.Public.dll (299 classes) at 31333/41776
+04:08:14.791Z indexing image Unity.RenderPipelines.GPUDriven.Runtime.dll (239 classes) at 31632/41776
+04:08:14.795Z indexing image ImGui.NET.dll (145 classes) at 31871/41776
+04:08:14.800Z indexing 32000/41776: StbUndoStatePtr
+04:08:14.801Z indexing image KingArt.ECS.Public.dll (290 classes) at 32016/41776
+04:08:14.806Z indexing image Unity.Entities.Hybrid.dll (177 classes) at 32306/41776
+04:08:14.810Z indexing image Microsoft.AspNetCore.SignalR.Client.Core.dll (149 classes) at 32483/41776
+04:08:14.814Z indexing image System.Diagnostics.DiagnosticSource.dll (182 classes) at 32632/41776
+04:08:14.817Z indexing image DOTween.dll (191 classes) at 32814/41776
+04:08:14.824Z indexing image ALINE.dll (107 classes) at 33005/41776
+04:08:14.828Z indexing image Unity.Serialization.dll (167 classes) at 33112/41776
+04:08:14.831Z indexing image KingArt.Serialization.Public.dll (46 classes) at 33279/41776
+04:08:14.833Z indexing image Unity.Splines.dll (112 classes) at 33325/41776
+04:08:14.838Z indexing image KingArt.Lidgren.Network.Public.dll (77 classes) at 33437/41776
+04:08:14.841Z indexing image KingArt.Dow.Audio.Code.Public.dll (140 classes) at 33514/41776
+04:08:14.843Z indexing image Mono.Security.dll (108 classes) at 33654/41776
+04:08:14.845Z indexing image UnityEngine.IMGUIModule.dll (55 classes) at 33762/41776
+04:08:14.847Z indexing image Unity.ResourceManager.dll (142 classes) at 33817/41776
+04:08:14.850Z indexing image KingArt.GameConfig.Public.dll (65 classes) at 33959/41776
+04:08:14.851Z indexing 34000/41776: IGameConfigurationRepository
+04:08:14.852Z indexing image Unity.Timeline.dll (128 classes) at 34024/41776
+04:08:14.856Z indexing image KingArt.Vectrics.Public.dll (89 classes) at 34152/41776
+04:08:14.858Z indexing image UnityEngine.AnimationModule.dll (70 classes) at 34241/41776
+04:08:14.861Z indexing image UnityEngine.dll (1 classes) at 34311/41776
+04:08:14.861Z indexing image Unity.Addressables.dll (101 classes) at 34312/41776
+04:08:14.864Z indexing image UnityEngine.PropertiesModule.dll (198 classes) at 34413/41776
+04:08:14.866Z indexing image UnityEngine.AdaptivePerformanceModule.dll (92 classes) at 34611/41776
+04:08:14.868Z indexing image KingArt.GameCore.Public.dll (167 classes) at 34703/41776
+04:08:14.871Z indexing image Microsoft.AspNetCore.Http.Connections.Client.dll (99 classes) at 34870/41776
+04:08:14.873Z indexing image Dow4.Destruction.dll (82 classes) at 34969/41776
+04:08:14.874Z indexing image Unity.VisualEffectGraph.Runtime.dll (103 classes) at 35051/41776
+04:08:14.876Z indexing image Unity.UnifiedRayTracing.Runtime.dll (93 classes) at 35154/41776
+04:08:14.878Z indexing image Unity.Scenes.dll (107 classes) at 35247/41776
+04:08:14.879Z indexing image KingArt.Networking.Public.dll (101 classes) at 35354/41776
+04:08:14.881Z indexing image System.Net.Http.dll (87 classes) at 35455/41776
+04:08:14.882Z indexing image UnityEngine.TerrainModule.dll (31 classes) at 35542/41776
+04:08:14.884Z indexing image Dow4.Stats.dll (10 classes) at 35573/41776
+04:08:14.884Z indexing image UnityEngine.Physics2DModule.dll (103 classes) at 35583/41776
+04:08:14.887Z indexing image HTraceAO.dll (73 classes) at 35686/41776
+04:08:14.889Z indexing image KingArt.Dow.ArmyPainter.Runtime.dll (69 classes) at 35759/41776
+04:08:14.890Z indexing image Microsoft.Extensions.DependencyInjection.dll (86 classes) at 35828/41776
+04:08:14.892Z indexing image UnityEngine.ParticleSystemModule.dll (73 classes) at 35914/41776
+04:08:14.894Z indexing image Boxophobic.TheVegetationEngine.Runtime.dll (33 classes) at 35987/41776
+04:08:14.894Z indexing 36000/41776: TVEElementPropertyData
+04:08:14.894Z indexing image KingArt.Ui.Internal.dll (69 classes) at 36020/41776
+04:08:14.895Z indexing image System.IO.Pipelines.dll (82 classes) at 36089/41776
+04:08:14.897Z indexing image System.ServiceModel.Internals.dll (65 classes) at 36171/41776
+04:08:14.898Z indexing image KingArt.GameCore.Internal.dll (69 classes) at 36236/41776
+04:08:14.899Z indexing image KingArt.Settings.dll (42 classes) at 36305/41776
+04:08:14.900Z indexing image UnityEngine.AudioModule.dll (60 classes) at 36347/41776
+04:08:14.901Z indexing image System.Text.Encodings.Web.dll (64 classes) at 36407/41776
+04:08:14.902Z indexing image KingArt.RTSCamera.Public.dll (67 classes) at 36471/41776
+04:08:14.904Z indexing image UnityEngine.PhysicsModule.dll (37 classes) at 36538/41776
+04:08:14.906Z indexing image UnityEngine.AndroidJNIModule.dll (34 classes) at 36575/41776
+04:08:14.907Z indexing image UImGui.dll (53 classes) at 36609/41776
+04:08:14.908Z indexing image Microsoft.Extensions.Logging.Abstractions.dll (91 classes) at 36662/41776
+04:08:14.910Z indexing image Tayx.Graphy.dll (44 classes) at 36753/41776
+04:08:14.911Z indexing image Dow4.Data.Entities.Standalone.dll (69 classes) at 36797/41776
+04:08:14.912Z indexing image Microsoft.Extensions.Options.dll (90 classes) at 36866/41776
+04:08:14.913Z indexing image Dow4.UserProfile.dll (29 classes) at 36956/41776
+04:08:14.914Z indexing image UnityEngine.VFXModule.dll (23 classes) at 36985/41776
+04:08:14.915Z indexing image System.Drawing.dll (12 classes) at 37008/41776
+04:08:14.915Z indexing image Coffee.UIParticle.dll (41 classes) at 37020/41776
+04:08:14.916Z indexing image KingArt.Lights.Public.dll (75 classes) at 37061/41776
+04:08:14.917Z indexing image KingArt.combatdirectordata.Public.dll (54 classes) at 37136/41776
+04:08:14.918Z indexing image System.Numerics.dll (20 classes) at 37190/41776
+04:08:14.922Z indexing image System.Xml.Linq.dll (42 classes) at 37210/41776
+04:08:14.923Z indexing image Dow4.Data.Actions.dll (135 classes) at 37252/41776
+04:08:14.924Z indexing image Dow4.Entities.dll (29 classes) at 37387/41776
+04:08:14.925Z indexing image Dow4.Gameplay.Standalone.dll (35 classes) at 37416/41776
+04:08:14.926Z indexing image KingArt.GameLib.Public.dll (16 classes) at 37451/41776
+04:08:14.927Z indexing image Dow4.Gameplay.Puppet.Standalone.dll (53 classes) at 37467/41776
+04:08:14.928Z indexing image KingArt.Tools.Public.dll (60 classes) at 37520/41776
+04:08:14.930Z indexing image Dow4.Tools.ColliderSimplification.dll (32 classes) at 37580/41776
+04:08:14.930Z indexing image Dow4.Application.ApplicationSequenceTasks.Standalone.dll (41 classes) at 37612/41776
+04:08:14.931Z indexing image System.Threading.Channels.dll (60 classes) at 37653/41776
+04:08:14.932Z indexing image UnityEngine.UnityWebRequestModule.dll (21 classes) at 37713/41776
+04:08:14.933Z indexing image Dow4.Achievements.dll (118 classes) at 37734/41776
+04:08:14.934Z indexing image Dow4.Data.Systems.Standalone.dll (27 classes) at 37852/41776
+04:08:14.934Z indexing image KingArt.Input.Internal.dll (27 classes) at 37879/41776
+04:08:14.939Z indexing image Dow4.ECS.dll (38 classes) at 37906/41776
+04:08:14.940Z indexing image KingArt.Audio.Utilities.Public.dll (70 classes) at 37944/41776
+04:08:14.941Z indexing 38000/41776: <>c
+04:08:14.941Z indexing image KingArt.Rendering.Decal.Runtime.dll (39 classes) at 38014/41776
+04:08:14.942Z indexing image UnityEngine.InputForUIModule.dll (48 classes) at 38053/41776
+04:08:14.942Z indexing image Dow4.Scenario.dll (16 classes) at 38101/41776
+04:08:14.943Z indexing image KingArt.SpareKitVisualization.Public.dll (22 classes) at 38117/41776
+04:08:14.943Z indexing image UnityEngine.HierarchyCoreModule.dll (47 classes) at 38139/41776
+04:08:14.944Z indexing image Microsoft.Extensions.Logging.dll (73 classes) at 38186/41776
+04:08:14.945Z indexing image UnityEngine.UIModule.dll (13 classes) at 38259/41776
+04:08:14.946Z indexing image KingArt.BattlefieldCollision.Public.dll (25 classes) at 38272/41776
+04:08:14.947Z indexing image KingArt.WindMap.Public.dll (21 classes) at 38297/41776
+04:08:14.947Z indexing image Microsoft.Extensions.DependencyInjection.Abstractions.dll (47 classes) at 38318/41776
+04:08:14.948Z indexing image Dow4.Spawnlord.dll (32 classes) at 38365/41776
+04:08:14.948Z indexing image Microsoft.Extensions.Primitives.dll (46 classes) at 38397/41776
+04:08:14.949Z indexing image Unity.Transforms.dll (34 classes) at 38443/41776
+04:08:14.950Z indexing image BovineLabs.Event.dll (57 classes) at 38477/41776
+04:08:14.951Z indexing image KingArt.Rendering.RenderVolume.Runtime.dll (36 classes) at 38534/41776
+04:08:14.951Z indexing image KingArt.DOW.Utils.Public.dll (31 classes) at 38570/41776
+04:08:14.956Z indexing image DOTween.Modules.dll (74 classes) at 38601/41776
+04:08:14.957Z indexing image Dow4.Data.Entities.Model.dll (25 classes) at 38675/41776
+04:08:14.958Z indexing image KingArt.PlatformToolkit.Steam.dll (35 classes) at 38700/41776
+04:08:14.959Z indexing image Dow4.UI.Ingame.Indicator.Standalone.dll (40 classes) at 38735/41776
+04:08:14.959Z indexing image UnityEngine.TextCoreFontEngineModule.dll (25 classes) at 38775/41776
+04:08:14.961Z indexing image KingArt.CommandStream.Public.dll (43 classes) at 38800/41776
+04:08:14.962Z indexing image KingArt.DebugGizmos.MeshGenerator.dll (12 classes) at 38843/41776
+04:08:14.963Z indexing image Microsoft.AspNetCore.SignalR.Common.dll (54 classes) at 38855/41776
+04:08:14.963Z indexing image KingArt.Audio.MusicSystem.Internal.dll (31 classes) at 38909/41776
+04:08:14.964Z indexing image KingArt.Benchmark.Public.dll (26 classes) at 38940/41776
+04:08:14.965Z indexing image Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson.dll (23 classes) at 38966/41776
+04:08:14.965Z indexing image KingArt.Dow.Shaders.Public.dll (28 classes) at 38989/41776
+04:08:14.966Z indexing image KingArt.Rendering.Terrain.Brush.Runtime.dll (16 classes) at 39017/41776
+04:08:14.966Z indexing image Microsoft.AspNetCore.Connections.Abstractions.dll (76 classes) at 39033/41776
+04:08:14.966Z indexing image AmplifyImpostors.dll (32 classes) at 39109/41776
+04:08:14.967Z indexing image Dow4.Selection.Standalone.dll (30 classes) at 39141/41776
+04:08:14.967Z indexing image KingArt.RTSCamera.Internal.dll (5 classes) at 39171/41776
+04:08:14.968Z indexing image UnityEngine.NVIDIAModule.dll (21 classes) at 39176/41776
+04:08:14.968Z indexing image Dow4.Camera.dll (26 classes) at 39197/41776
+04:08:14.972Z indexing image Dow4.Gameplay.Buffs.ComponentData.dll (121 classes) at 39223/41776
+04:08:14.973Z indexing image KingArt.PlatformToolkit.Internal.dll (38 classes) at 39344/41776
+04:08:14.974Z indexing image Microsoft.AspNetCore.SignalR.Protocols.Json.dll (29 classes) at 39382/41776
+04:08:14.975Z indexing image Dow4.Gameplay.ManableStructure.Standalone.dll (27 classes) at 39411/41776
+04:08:14.975Z indexing image KingArt.Shaders.ECS.Runtime.dll (43 classes) at 39438/41776
+04:08:14.975Z indexing image Unity.Transforms.Hybrid.dll (34 classes) at 39481/41776
+04:08:14.976Z indexing image KingArt.Analytics.Internal.dll (6 classes) at 39515/41776
+04:08:14.976Z indexing image Dow4.Data.Conditions.Implementation.dll (62 classes) at 39521/41776
+04:08:14.977Z indexing image Dow4.PlanetView.dll (17 classes) at 39583/41776
+04:08:14.977Z indexing image Dow4.ArmyPainter.Standalone.dll (26 classes) at 39600/41776
+04:08:14.978Z indexing image Dow4.Movies.Standalone.dll (26 classes) at 39626/41776
+04:08:14.978Z indexing image KingArt.DebugGizmos.Public.dll (19 classes) at 39652/41776
+04:08:14.979Z indexing image KingArt.HeightMapBaker.Public.dll (9 classes) at 39671/41776
+04:08:14.979Z indexing image KingArt.Pooling.Public.dll (21 classes) at 39680/41776
+04:08:14.980Z indexing image KingArt.Rendering.Spline.Runtime.dll (22 classes) at 39701/41776
+04:08:14.981Z indexing image KingArt.Rendering.Vegetation.Runtime.dll (28 classes) at 39723/41776
+04:08:14.981Z indexing image UnityEngine.DirectorModule.dll (9 classes) at 39751/41776
+04:08:14.981Z indexing image UnityEngine.VideoModule.dll (16 classes) at 39760/41776
+04:08:14.982Z indexing image UnityEngine.XRModule.dll (29 classes) at 39776/41776
+04:08:14.982Z indexing image Dow4.Util.dll (19 classes) at 39805/41776
+04:08:14.983Z indexing image KingArt.Dow.NavMeshSdf.Runtime.dll (16 classes) at 39824/41776
+04:08:14.983Z indexing image Dow4.WorldMap.dll (17 classes) at 39840/41776
+04:08:14.984Z indexing image UnityEngine.InputLegacyModule.dll (13 classes) at 39857/41776
+04:08:14.984Z indexing image KingArt.LaneTool.Public.dll (14 classes) at 39870/41776
+04:08:14.984Z indexing image KingArt.VectricsUtil.Public.dll (20 classes) at 39884/41776
+04:08:14.988Z indexing image UnityEngine.TilemapModule.dll (15 classes) at 39904/41776
+04:08:14.989Z indexing image KingArt.Kaos.DoW.ClientApi.Public.dll (42 classes) at 39919/41776
+04:08:14.989Z indexing image UnityEngine.AccessibilityModule.dll (22 classes) at 39961/41776
+04:08:14.990Z indexing image KingArt.localization.Internal.dll (21 classes) at 39983/41776
+04:08:14.990Z indexing 40000/41776: <>c
+04:08:14.991Z indexing image UnityEngine.SubsystemsModule.dll (20 classes) at 40004/41776
+04:08:14.991Z indexing image UnityEngine.UnityAnalyticsCommonModule.dll (35 classes) at 40024/41776
+04:08:14.991Z indexing image Dow4.Input.InputModes.Standalone.dll (11 classes) at 40059/41776
+04:08:14.992Z indexing image Dow4.Lighting.dll (14 classes) at 40070/41776
+04:08:14.992Z indexing image KingArt.GameSettings.Public.dll (36 classes) at 40084/41776
+04:08:14.993Z indexing image KingArt.Analytics.Public.dll (33 classes) at 40120/41776
+04:08:14.994Z indexing image KingArt.Audio.ShapeBehaviours.Public.dll (20 classes) at 40153/41776
+04:08:14.994Z indexing image KingArt.PlatformToolkit.Public.dll (64 classes) at 40173/41776
+04:08:14.995Z indexing image System.IO.Compression.dll (18 classes) at 40237/41776
+04:08:14.995Z indexing image UnityEngine.TextRenderingModule.dll (18 classes) at 40255/41776
+04:08:14.996Z indexing image Dow4.Gameplay.StructurePlacement.Standalone.dll (16 classes) at 40273/41776
+04:08:14.997Z indexing image KingArt.Audio.MusicSystem.Public.dll (18 classes) at 40289/41776
+04:08:14.997Z indexing image UnityEngine.AssetBundleModule.dll (9 classes) at 40307/41776
+04:08:14.997Z indexing image UnityEngine.SharedInternalsModule.dll (29 classes) at 40316/41776
+04:08:14.998Z indexing image ImNodes.NET.dll (23 classes) at 40345/41776
+04:08:14.998Z indexing image Unity.Entities.Hybrid.HybridComponents.dll (5 classes) at 40368/41776
+04:08:14.999Z indexing image Dow4.Data.Standalone.dll (35 classes) at 40373/41776
+04:08:14.999Z indexing image Dow4.Effects.dll (4 classes) at 40408/41776
+04:08:14.999Z indexing image Dow4.ImGuiUtil.dll (6 classes) at 40412/41776
+04:08:15.000Z indexing image KingArt.DebugGizmos.Shapes.dll (36 classes) at 40418/41776
+04:08:15.000Z indexing image Microsoft.AspNetCore.Http.Connections.Common.dll (27 classes) at 40454/41776
+04:08:15.000Z indexing image Dow4.Events.dll (35 classes) at 40481/41776
+04:08:15.001Z indexing image KingArt.DebugCommands.Internal.dll (18 classes) at 40516/41776
+04:08:15.001Z indexing image UnityEngine.ContentLoadModule.dll (8 classes) at 40534/41776
+04:08:15.005Z indexing image DOTweenPro.Scripts.dll (8 classes) at 40542/41776
+04:08:15.005Z indexing image InfluxDB.Collector.dll (32 classes) at 40550/41776
+04:08:15.006Z indexing image Dow4.Data.Recommendations.Actions.dll (30 classes) at 40582/41776
+04:08:15.006Z indexing image InfluxDB.LineProtocol.dll (12 classes) at 40612/41776
+04:08:15.007Z indexing image KingArt.Rendering.Weather.Runtime.dll (9 classes) at 40624/41776
+04:08:15.007Z indexing image KingArt.WorldProjectedTexturePainter.Public.dll (16 classes) at 40633/41776
+04:08:15.008Z indexing image UnityEngine.AIModule.dll (7 classes) at 40649/41776
+04:08:15.008Z indexing image UnityEngine.UnityWebRequestAssetBundleModule.dll (4 classes) at 40656/41776
+04:08:15.008Z indexing image KingArt.Pros.Internal.dll (13 classes) at 40660/41776
+04:08:15.008Z indexing image KingArt.Rendering.MeshSampler.Runtime.dll (15 classes) at 40673/41776
+04:08:15.009Z indexing image KingArt.Rendering.Terrain.IndexMap.Runtime.dll (13 classes) at 40688/41776
+04:08:15.009Z indexing image UnityEngine.InputModule.dll (7 classes) at 40701/41776
+04:08:15.009Z indexing image UnityEngine.UnityAnalyticsModule.dll (11 classes) at 40708/41776
+04:08:15.009Z indexing image Dow4.UtilityAI.dll (68 classes) at 40719/41776
+04:08:15.010Z indexing image KingArt.Input.Public.dll (29 classes) at 40787/41776
+04:08:15.011Z indexing image KingArt.Rendering.DecalBaker.Runtime.dll (17 classes) at 40816/41776
+04:08:15.011Z indexing image Microsoft.Bcl.AsyncInterfaces.dll (33 classes) at 40833/41776
+04:08:15.012Z indexing image UnityEngine.ImageConversionModule.dll (2 classes) at 40866/41776
+04:08:15.012Z indexing image UnityEngine.UnityWebRequestTextureModule.dll (6 classes) at 40868/41776
+04:08:15.012Z indexing image KingArt.Dow.Audio.Code.Internal.dll (7 classes) at 40874/41776
+04:08:15.012Z indexing image KingArt.TextureBaker.Public.dll (10 classes) at 40881/41776
+04:08:15.013Z indexing image UnityEngine.JSONSerializeModule.dll (2 classes) at 40891/41776
+04:08:15.013Z indexing image DOTweenPro.dll (14 classes) at 40893/41776
+04:08:15.013Z indexing image UnityEngine.ScreenCaptureModule.dll (3 classes) at 40907/41776
+04:08:15.013Z indexing image UnityEngine.StreamingModule.dll (2 classes) at 40910/41776
+04:08:15.013Z indexing image AssetVariants.Examples.dll (43 classes) at 40912/41776
+04:08:15.014Z indexing image Unity.InputSystem.ForUI.dll (4 classes) at 40955/41776
+04:08:15.014Z indexing image UnityEngine.CrashReportingModule.dll (2 classes) at 40959/41776
+04:08:15.015Z indexing image UnityEngine.TerrainPhysicsModule.dll (2 classes) at 40961/41776
+04:08:15.015Z indexing image Dow.Data.Entities.ComponentData.dll (26 classes) at 40963/41776
+04:08:15.016Z indexing image KingArt.Rendering.Outline.Flat.Runtime.dll (9 classes) at 40989/41776
+04:08:15.016Z indexing image Telemetry.Plugin.dll (18 classes) at 40998/41776
+04:08:15.016Z indexing image UnityEngine.GridModule.dll (2 classes) at 41016/41776
+04:08:15.017Z indexing image UnityEngine.SpriteShapeModule.dll (2 classes) at 41018/41776
+04:08:15.017Z indexing image UnityEngine.VRModule.dll (2 classes) at 41020/41776
+04:08:15.017Z indexing image Dow4.Data.Destruction.dll (9 classes) at 41022/41776
+04:08:15.017Z indexing image Dow4.Gameplay.Buffs.dll (108 classes) at 41031/41776
+04:08:15.017Z indexing image KingArt.GameSettings.Internal.dll (10 classes) at 41139/41776
+04:08:15.018Z indexing image KingArt.GuidBasedReference.Public.dll (13 classes) at 41149/41776
+04:08:15.018Z indexing image KingArt.BasisServer.Public.dll (21 classes) at 41162/41776
+04:08:15.022Z indexing image KingArt.CableGenerator.Public.dll (9 classes) at 41183/41776
+04:08:15.022Z indexing image KingArt.Rendering.Outline.Ground.Runtime.dll (13 classes) at 41192/41776
+04:08:15.023Z indexing image KingArt.WorldSpaceTexture.Runtime.dll (10 classes) at 41205/41776
+04:08:15.023Z indexing image Dow4.UI.Ingame.Config.Standalone.dll (29 classes) at 41215/41776
+04:08:15.023Z indexing image KingArt.Kaos.ClientApi.Public.dll (33 classes) at 41244/41776
+04:08:15.024Z indexing image KingArt.Telemetry.Internal.dll (4 classes) at 41277/41776
+04:08:15.024Z indexing image Microsoft.AspNetCore.SignalR.Client.dll (20 classes) at 41281/41776
+04:08:15.024Z indexing image Dow4.Gameplay.CombatDirector.Standalone.dll (4 classes) at 41301/41776
+04:08:15.024Z indexing image Dow4.ListWrapper.dll (13 classes) at 41305/41776
+04:08:15.025Z indexing image KingArt.Bugreport.Internal.dll (6 classes) at 41318/41776
+04:08:15.025Z indexing image Dow4.Audio.Standalone.dll (6 classes) at 41324/41776
+04:08:15.025Z indexing image UnityEngine.AMDModule.dll (12 classes) at 41330/41776
+04:08:15.025Z indexing image Dow4.CommandLine.dll (3 classes) at 41342/41776
+04:08:15.025Z indexing image Dow4.Tools.AutomatedCollisionGeneration.dll (4 classes) at 41345/41776
+04:08:15.026Z indexing image Dow4.WalkerIK.dll (6 classes) at 41349/41776
+04:08:15.026Z indexing image KingArt.corpsedata.Public.dll (12 classes) at 41355/41776
+04:08:15.026Z indexing image KingArt.Rendering.UI.Portrait.Runtime.dll (3 classes) at 41367/41776
+04:08:15.027Z indexing image Microsoft.Extensions.Features.dll (10 classes) at 41370/41776
+04:08:15.027Z indexing image KingArt.MessageStream.Public.dll (9 classes) at 41380/41776
+04:08:15.027Z indexing image KingArt.scriptableobjects.Public.dll (10 classes) at 41389/41776
+04:08:15.027Z indexing image KingArt.Shaders.Global.Runtime.dll (16 classes) at 41399/41776
+04:08:15.027Z indexing image rotorz.unity3d-class-type-reference.dll (9 classes) at 41415/41776
+04:08:15.028Z indexing image Dow4.Input.Interface.dll (10 classes) at 41424/41776
+04:08:15.028Z indexing image Kingart.Superluminalwrapper.dll (8 classes) at 41434/41776
+04:08:15.028Z indexing image Dow4.Zones.Standalone.dll (7 classes) at 41442/41776
+04:08:15.028Z indexing image KingArt.Bugreport.Public.dll (8 classes) at 41449/41776
+04:08:15.029Z indexing image KingArt.Rendering.Shared.Runtime.dll (9 classes) at 41457/41776
+04:08:15.029Z indexing image KingArt.Rendering.UI.Runtime.dll (3 classes) at 41466/41776
+04:08:15.029Z indexing image System.Runtime.CompilerServices.Unsafe.dll (6 classes) at 41469/41776
+04:08:15.029Z indexing image Dow4.Application.Interface.dll (4 classes) at 41475/41776
+04:08:15.029Z indexing image Dow4.Data.Forces.dll (12 classes) at 41479/41776
+04:08:15.030Z indexing image ImGuizmo.NET.dll (5 classes) at 41491/41776
+04:08:15.030Z indexing image KingArt.Dow.VisualWeapon.Public.dll (7 classes) at 41496/41776
+04:08:15.030Z indexing image KingArt.FeatureFlag.Public.dll (7 classes) at 41503/41776
+04:08:15.030Z indexing image KingArt.TestRunner.Public.dll (3 classes) at 41510/41776
+04:08:15.030Z indexing image Unity.Profiling.Core.dll (13 classes) at 41513/41776
+04:08:15.031Z indexing image Dow4.Cursor.dll (4 classes) at 41526/41776
+04:08:15.031Z indexing image Dow4.PlatformToolkit.dll (6 classes) at 41530/41776
+04:08:15.031Z indexing image KingArt.PlatformToolkit.Standalone.dll (8 classes) at 41536/41776
+04:08:15.031Z indexing image SREditor.dll (7 classes) at 41544/41776
+04:08:15.031Z indexing image Unity.Deformations.dll (6 classes) at 41551/41776
+04:08:15.032Z indexing image Unity.Mathematics.Extensions.dll (6 classes) at 41557/41776
+04:08:15.032Z indexing image Boxophobic.Utils.Scripts.dll (17 classes) at 41563/41776
+04:08:15.032Z indexing image Dow4.Data.Conditions.Standalone.dll (5 classes) at 41580/41776
+04:08:15.032Z indexing image Dow4.PropertyAttributes.dll (14 classes) at 41585/41776
+04:08:15.032Z indexing image Dow4.UI.KingArtUi.DataBindingItems.Standalone.dll (3 classes) at 41599/41776
+04:08:15.033Z indexing image KingArt.localization.Public.dll (8 classes) at 41602/41776
+04:08:15.033Z indexing image KingArt.UImGuiExtensions.Public.dll (8 classes) at 41610/41776
+04:08:15.033Z indexing image Dow4.ArmyPainter.Config.dll (4 classes) at 41618/41776
+04:08:15.033Z indexing image Dow4.Data.Entities.Components.dll (11 classes) at 41622/41776
+04:08:15.033Z indexing image System.Configuration.dll (12 classes) at 41633/41776
+04:08:15.033Z indexing image Unity.Burst.Unsafe.dll (4 classes) at 41645/41776
+04:08:15.034Z indexing image Unity.MemoryProfiler.dll (4 classes) at 41649/41776
+04:08:15.034Z indexing image Unity.RenderPipelines.HighDefinition.Config.Runtime.dll (6 classes) at 41653/41776
+04:08:15.034Z indexing image Dow4.Application.ApplicationSequences.dll (9 classes) at 41659/41776
+04:08:15.034Z indexing image Dow4.Battle.Interface.dll (3 classes) at 41668/41776
+04:08:15.037Z indexing image Dow4.Tools.Components.dll (4 classes) at 41671/41776
+04:08:15.038Z indexing image Dow4.Tweening.dll (4 classes) at 41675/41776
+04:08:15.038Z indexing image KingArt.Audio.Utilities.Internal.dll (3 classes) at 41679/41776
+04:08:15.039Z indexing image KingArt.DebugCommands.Public.dll (8 classes) at 41682/41776
+04:08:15.039Z indexing image KingArt.Telemetry.Public.dll (7 classes) at 41690/41776
+04:08:15.039Z indexing image System.Threading.Tasks.Extensions.dll (1 classes) at 41697/41776
+04:08:15.039Z indexing image Dow4.Data.Entities.Shielding.dll (2 classes) at 41698/41776
+04:08:15.039Z indexing image Dow4.ScriptingEditor.ScriptingEditorPreferences.Standalone.dll (4 classes) at 41700/41776
+04:08:15.039Z indexing image Dow4.Serialization.Standalone.dll (2 classes) at 41704/41776
+04:08:15.040Z indexing image KingArt.DebugGizmoVisualization.Public.dll (2 classes) at 41706/41776
+04:08:15.040Z indexing image KingArt.EditorUtilities.Public.dll (5 classes) at 41708/41776
+04:08:15.040Z indexing image KingArt.SharedDependencies.Public.dll (4 classes) at 41713/41776
+04:08:15.040Z indexing image System.Buffers.dll (1 classes) at 41717/41776
+04:08:15.040Z indexing image System.Memory.dll (1 classes) at 41718/41776
+04:08:15.040Z indexing image Unity.Collections.LowLevel.ILSupport.dll (7 classes) at 41719/41776
+04:08:15.040Z indexing image UnityEngine.MultiplayerModule.dll (3 classes) at 41726/41776
+04:08:15.041Z indexing image UnityEngine.UnityConsentModule.dll (4 classes) at 41729/41776
+04:08:15.041Z indexing image Dow4.Common.dll (2 classes) at 41733/41776
+04:08:15.041Z indexing image Dow4.Transmission.dll (3 classes) at 41735/41776
+04:08:15.041Z indexing image KingArt.Audio.Plugins.Internal.dll (2 classes) at 41738/41776
+04:08:15.041Z indexing image KingArt.Audio.ShapeBehaviours.Internal.dll (2 classes) at 41740/41776
+04:08:15.041Z indexing image KingArt.ECS.Internal.dll (2 classes) at 41742/41776
+04:08:15.041Z indexing image KingArt.GuidBasedReference.Internal.dll (2 classes) at 41744/41776
+04:08:15.041Z indexing image KingArt.heightmapbaker.Internal.dll (2 classes) at 41746/41776
+04:08:15.041Z indexing image KingArt.LaneTool.Internal.dll (2 classes) at 41748/41776
+04:08:15.042Z indexing image KingArt.MaterialCombining.Internal.dll (2 classes) at 41750/41776
+04:08:15.042Z indexing image KingArt.Pros.Public.dll (3 classes) at 41752/41776
+04:08:15.042Z indexing image KingArt.scriptableobjects.Internal.dll (2 classes) at 41755/41776
+04:08:15.042Z indexing image KingArt.SplineTools.Internal.dll (2 classes) at 41757/41776
+04:08:15.042Z indexing image Unity.InternalAPIEngineBridge.004.dll (3 classes) at 41759/41776
+04:08:15.042Z indexing image Unity.InternalAPIEngineBridge.016.dll (2 classes) at 41762/41776
+04:08:15.043Z indexing image Unity.Mathematics.Extensions.Hybrid.dll (2 classes) at 41764/41776
+04:08:15.043Z indexing image Unity.TerrainTools.dll (2 classes) at 41766/41776
+04:08:15.043Z indexing image Dow4.UI.Interface.dll (2 classes) at 41768/41776
+04:08:15.043Z indexing image Coffee.UIParticle.R.dll (1 classes) at 41770/41776
+04:08:15.043Z indexing image __Generated (5 classes) at 41771/41776
+04:08:15.044Z index built: 339 images, 41776 classes, 181096 fields, 297920 methods in 1122 ms
+04:08:15.044Z layout: object header 0x10, array header 0x20, array length @0x18; GameAssembly size 0x9910000
+04:08:15.157Z wrote C:\Users\estes\gamehck\DOW4\runtime\dump.cs
+04:08:18.990Z overlay heartbeat: 300 frames drawn, visible=true, panicked=false
+04:08:29.038Z cmd_statics: wrote statics.txt
+04:09:59.563Z decoding enum literals (first: KingArt.BattleLib.Factions.TeamId)
+04:09:59.566Z battle changed: 0x0 -> 0x131C4B1640 (per-battle state cleared)
+04:09:59.628Z autocast: hooked KingArt.GameLib.Control.RemoteCommandHandler.Update at 0x7FFDF24FFB60 (RVA 0x395FB60)
+04:09:59.628Z autoretreat: one pass took 61 ms (0 squads)
+04:09:59.720Z theme -> ork (auto from faction)
+04:09:59.748Z autocast hook: first live-handler Update on thread ThreadId(2) (il2cpp vm thread: true)
+04:10:00.050Z gm: recording to C:\Users\estes\gamehck\DOW4\runtime\gm\29942170_Ork_vs_Necron+Ork+SpaceMarine.jsonl
+04:10:00.054Z gm: model loaded (26 unit values, 22 priors, 1 profile records)
+04:10:00.057Z gm: match context [networked] Ork vs Necron+Ork+SpaceMarine profile=balanced
+04:10:03.718Z cmd_player: wrote player.txt
+04:10:04.143Z cmd_gm: model
+04:10:10.847Z cmd_player: wrote player.txt
+04:10:11.049Z cmd_units: wrote units.txt
+04:10:11.255Z cmd_buildings: wrote buildings.txt
+04:10:25.884Z player snapshot live: tick 0 -> 1
+04:10:26.517Z autowargear: StartUpgradeAction ctor resolved (RVA 0x115BE40)
+04:10:26.518Z autowargear: shootaboy_shoota slot 0 (weapon) -> upg_ork_shootaboy_bigshoota [req:30 power:0] (tick 16)
+04:10:26.523Z autoresearch: StartResearchAction ctor resolved (RVA 0x1188770)
+04:10:26.531Z autowargear: queued StartUpgradeAction upg_ork_shootaboy_bigshoota (entity 306, option 253, slot 0)
+04:10:26.532Z autocast: queued auto-cast ON for abi_ork_general_unit_reinforcement (unit entity 307, type 5)
+04:10:26.532Z autocast: queued auto-cast ON for abi_ork_gretchin_repair (unit entity 307, type 5)
+04:10:26.532Z autocast: queued auto-cast ON for abi_ork_general_unit_reinforcement (unit entity 306, type 5)
+04:10:26.537Z autounits: StartProductionAction ctor resolved (RVA 0x2ACBE10)
+04:10:26.546Z autounits: hq_s1 -> unit_ork_choppaboy_choppa_default [req:160 pop:5] score 151.0 (tick 16)
+04:10:26.698Z autounits: queued StartProductionAction unit_ork_choppaboy_choppa_default (building entity 339, option 39)
+04:10:31.695Z cmd_player: wrote player.txt
+04:10:32.102Z cmd_units: wrote units.txt
+04:10:32.306Z cmd_buildings: wrote buildings.txt
+04:10:41.012Z cmd_player: wrote player.txt
+04:10:41.427Z cmd_production: wrote production.txt
+04:10:41.639Z cmd_wargear: wrote wargear.txt
+04:10:42.331Z overlay drawing resumed (battle live)
+04:11:19.936Z enemy: one pass took 3 ms (3 enemy slots)
+04:11:38.364Z cmd_player: wrote player.txt
+04:12:15.704Z wargear: one pass took 9 ms (2 entities)
+04:12:20.608Z WARGEAR AUTO tab drawn

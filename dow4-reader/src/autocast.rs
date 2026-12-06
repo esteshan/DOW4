@@ -17,7 +17,7 @@
 //! Its Execute calls AbilitySystem.ToggleAutoExecute(type, abilityId, true, false),
 //! which *sets* auto-cast on (it does not flip). This bypasses the command stream,
 //! so it is not recorded in replays. Everything runs on the game's main thread from
-//! a hook on LocalCommandHandler.Update.
+//! a hook on the live battle command handler's Update.
 
 use std::collections::HashMap;
 use std::ffi::{CString, c_void};
@@ -25,7 +25,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use hudhook::mh::{MH_DisableHook, MH_EnableHook, MhHook};
+use hudhook::mh::{MH_DisableHook, MH_EnableHook, MH_STATUS, MhHook};
 
 use crate::dossier::AutoScan;
 use crate::il2cpp::{Api, P};
@@ -71,7 +71,11 @@ static ERRORS: AtomicU64 = AtomicU64::new(0);
 static INSTALLED: AtomicBool = AtomicBool::new(false);
 // Resolved once on the worker (addresses only; never managed objects).
 static TARGET: AtomicUsize = AtomicUsize::new(0);
-static TRAMPOLINE: AtomicUsize = AtomicUsize::new(0);
+// Each detour keeps its original trampoline for this DLL's lifetime. A callback
+// suspended before entering Rust can still resume after a battle reset.
+static TRAMPOLINES: [AtomicUsize; 64] = [const { AtomicUsize::new(0) }; 64];
+static ACTIVE_HOOK: AtomicUsize = AtomicUsize::new(usize::MAX);
+static UPDATE_HOOKS: Mutex<Vec<usize>> = Mutex::new(Vec::new());
 static ACTION_CLASS: AtomicUsize = AtomicUsize::new(0);
 static ACTION_CTOR: AtomicUsize = AtomicUsize::new(0);
 static LIST_CLASS: AtomicUsize = AtomicUsize::new(0);
@@ -85,6 +89,7 @@ pub static RETREATS_SENT: AtomicU64 = AtomicU64::new(0);
 static BATTLE_CLASS: AtomicUsize = AtomicUsize::new(0);
 static BATTLE_INSTANCE_OFF: AtomicUsize = AtomicUsize::new(0);
 static BATTLE_ACTIONS_OFF: AtomicUsize = AtomicUsize::new(0);
+static BATTLE_HANDLER_OFF: AtomicUsize = AtomicUsize::new(0);
 
 pub static STATUS: Mutex<Status> = Mutex::new(Status { scan: None, hook: String::new(), sent: 0, refused: 0, last: String::new() });
 
@@ -98,13 +103,60 @@ impl Drop for FlightGuard {
     }
 }
 
-unsafe extern "C" fn update_detour(this: P, dt: f32, running: bool, mi: P) {
+unsafe extern "C" fn update_detour<const SLOT: usize>(this: P, dt: f32, running: bool, mi: P) {
     IN_FLIGHT.fetch_add(1, Ordering::SeqCst);
     let _g = FlightGuard;
     // The game's own Update runs first and unconditionally, outside catch_unwind.
-    let orig: UpdateFn = unsafe { std::mem::transmute(TRAMPOLINE.load(Ordering::SeqCst)) };
+    let orig: UpdateFn = unsafe { std::mem::transmute(TRAMPOLINES[SLOT].load(Ordering::SeqCst)) };
     unsafe { orig(this, dt, running, mi) };
-    let _ = catch_unwind(AssertUnwindSafe(|| unsafe { drain() }));
+    if INSTALLED.load(Ordering::SeqCst) && ACTIVE_HOOK.load(Ordering::SeqCst) == SLOT {
+        let _ = catch_unwind(AssertUnwindSafe(|| {
+            // Hooking a method also observes any old instances of that class.
+            // Only the current battle's actual handler may drain its action queues.
+            let Some(sh) = crate::shared::get() else { return };
+            let Some(api) = sh.api.get() else { return };
+            let sb = crate::index::static_base(api, BATTLE_CLASS.load(Ordering::Relaxed));
+            let battle = if sb == 0 { 0 } else { mem::read_ptr(sb + BATTLE_INSTANCE_OFF.load(Ordering::Relaxed)).unwrap_or(0) };
+            if battle != 0 && mem::read_ptr(battle + BATTLE_HANDLER_OFF.load(Ordering::Relaxed)) == Some(this as usize) {
+                unsafe { drain() };
+            }
+        }));
+    }
+}
+
+macro_rules! update_detours {
+    ($($slot:literal),* $(,)?) => {
+        const UPDATE_DETOURS: [UpdateFn; 64] = [$(update_detour::<$slot>),*];
+    };
+}
+update_detours!(
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+    32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+    48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+);
+
+/// Reuse disabled registrations; never free or repurpose a delayed callback's original.
+fn enable_update_hook(target: usize) -> Result<(), String> {
+    let mut hooks = UPDATE_HOOKS.lock().map_err(|_| "Update hook registry poisoned")?;
+    let slot = match hooks.iter().position(|&t| t == target) {
+        Some(slot) => slot,
+        None => {
+            let slot = hooks.len();
+            let detour = UPDATE_DETOURS.get(slot).ok_or("Update hook registration capacity exhausted")?;
+            let hook = unsafe { MhHook::new(target as *mut c_void, *detour as *mut c_void) }
+                .map_err(|e| format!("MH_CreateHook: {e:?}"))?;
+            TRAMPOLINES[slot].store(hook.trampoline() as usize, Ordering::SeqCst);
+            hooks.push(target);
+            slot
+        }
+    };
+    TARGET.store(target, Ordering::SeqCst);
+    ACTIVE_HOOK.store(slot, Ordering::SeqCst);
+    HOOK_CALLS.store(0, Ordering::Relaxed);
+    unsafe { MH_EnableHook(target as *mut c_void) }.ok_context("MH_EnableHook").map_err(|e| format!("{e:?}"))?;
+    INSTALLED.store(true, Ordering::SeqCst);
+    Ok(())
 }
 
 unsafe fn drain() {
@@ -114,7 +166,7 @@ unsafe fn drain() {
     if n == 0 {
         let vm = unsafe { (api.is_vm_thread)() };
         log!(
-            "autocast hook: first LocalCommandHandler.Update on thread {:?} (il2cpp vm thread: {vm})",
+            "autocast hook: first live-handler Update on thread {:?} (il2cpp vm thread: {vm})",
             std::thread::current().id()
         );
     }
@@ -538,12 +590,30 @@ pub fn install(sh: &Shared) -> Result<(), String> {
     if INSTALLED.load(Ordering::SeqCst) {
         return Ok(());
     }
+    // Retry a previous disable failure before activating a different registration.
+    if TARGET.load(Ordering::SeqCst) != 0 {
+        uninstall();
+        if TARGET.load(Ordering::SeqCst) != 0 {
+            return Err("previous Update hook could not be disabled".into());
+        }
+    }
     let api = sh.api.get().ok_or("api not ready")?;
     let ix = sh.index.get().ok_or("index not ready")?;
-    let handler = sh.find_class("KingArt.GameLib.Control.LocalCommandHandler").ok_or("LocalCommandHandler not found")?;
+    let battle = sh.find_class("KingArt.BattleLib.Battle").ok_or("Battle not found")?;
+    let inst_off = battle.fields.iter().find(|f| f.is_static && f.name == "Instance").map(|f| f.offset).ok_or("Battle.Instance")?;
+    let sb = crate::index::static_base(api, battle.ptr);
+    let instance = if sb == 0 { 0 } else { mem::read_ptr(sb.wrapping_add(inst_off)).unwrap_or(0) };
+    if instance == 0 {
+        return Err("no battle in progress".into());
+    }
+    let participants = crate::player::obj_field(sh, api, ix, instance, "_battleParticipantSystem")?;
+    crate::player::obj_field(sh, api, ix, participants, "<LocalOperator>k__BackingField")?;
+    let handler_off = battle.fields.iter().find(|f| !f.is_static && f.name == "_commandHandler").map(|f| f.offset).ok_or("Battle._commandHandler")?;
+    let handler_obj = crate::player::obj_field(sh, api, ix, instance, "_commandHandler")?;
+    let handler_class = mem::read_ptr(handler_obj).ok_or("battle command handler class unreadable")?;
+    let handler = crate::player::class_full(sh, api, ix, handler_class).ok_or("battle command handler class unresolved")?;
     let action = sh.find_class("KingArt.BattleLib.Control.Actions.ToggleAbilitiesAutoExecuteAction").ok_or("ToggleAbilitiesAutoExecuteAction not found")?;
     let launcher = sh.find_class("KingArt.BattleLib.Control.ActionLauncher").ok_or("ActionLauncher not found")?;
-    let battle = sh.find_class("KingArt.BattleLib.Battle").ok_or("Battle not found")?;
     let update = method(api, handler.ptr, "Update", 2)?;
     // Only one 6-argument .ctor and one 1-argument Add exist (checked in dump.cs).
     let action_ctor = method(api, action.ptr, ".ctor", 6)?;
@@ -568,11 +638,20 @@ pub fn install(sh: &Shared) -> Result<(), String> {
     let list_cls = list_int_class(sh).ok_or("could not find a live List<int> to take its class from")?;
     let list_ctor = method(api, list_cls, ".ctor", 0)?;
     let list_add = method(api, list_cls, "Add", 1)?;
-    let inst_off = battle.fields.iter().find(|f| f.is_static && f.name == "Instance").map(|f| f.offset).ok_or("Battle.Instance")?;
     let actions_off = battle.fields.iter().find(|f| !f.is_static && f.name == "_actions").map(|f| f.offset).ok_or("Battle._actions")?;
     // MethodInfo.methodPointer (first member) must be the Update body listed in dump.cs.
     let target = mem::read_ptr(update).ok_or("Update method pointer unreadable")?;
-    let expected = handler.methods.iter().find(|m| m.name == "Update").and_then(|m| m.rva).map(|r| ix.ga_base + r);
+    let expected = handler
+        .methods
+        .iter()
+        .find(|m| {
+            m.name == "Update"
+                && m.signature.starts_with("System.Void Update(System.Single ")
+                && m.signature.contains(", System.Boolean ")
+                && m.signature.matches(',').count() == 1
+        })
+        .and_then(|m| m.rva)
+        .and_then(|r| ix.ga_base.checked_add(r));
     if Some(target) != expected {
         return Err(format!("Update pointer 0x{target:X} != dump RVA {:?}", expected));
     }
@@ -587,36 +666,46 @@ pub fn install(sh: &Shared) -> Result<(), String> {
     BATTLE_CLASS.store(battle.ptr, Ordering::SeqCst);
     BATTLE_INSTANCE_OFF.store(inst_off, Ordering::SeqCst);
     BATTLE_ACTIONS_OFF.store(actions_off, Ordering::SeqCst);
-    unsafe {
-        let hook = MhHook::new(target as *mut c_void, update_detour as *mut c_void).map_err(|e| format!("MH_CreateHook: {e:?}"))?;
-        TRAMPOLINE.store(hook.trampoline() as usize, Ordering::SeqCst);
-        TARGET.store(target, Ordering::SeqCst);
-        MH_EnableHook(target as *mut c_void).ok_context("MH_EnableHook").map_err(|e| format!("{e:?}"))?;
-    }
-    INSTALLED.store(true, Ordering::SeqCst);
-    log!("autocast: hooked LocalCommandHandler.Update at 0x{target:X} (RVA 0x{:X})", target - ix.ga_base);
+    BATTLE_HANDLER_OFF.store(handler_off, Ordering::SeqCst);
+    enable_update_hook(target)?;
+    log!("autocast: hooked {}.Update at 0x{target:X} (RVA 0x{:X})", handler.full_name, target - ix.ga_base);
     Ok(())
 }
 
-/// Disable the hook and wait for in-flight calls (before the DLL is unloaded).
+/// Disable the active hook and wait for callbacks. Registrations retain stable originals.
 pub fn uninstall() {
-    if !INSTALLED.swap(false, Ordering::SeqCst) {
+    INSTALLED.store(false, Ordering::SeqCst);
+    ACTIVE_HOOK.store(usize::MAX, Ordering::SeqCst);
+    let target = TARGET.load(Ordering::SeqCst);
+    if target == 0 {
         return;
     }
-    let target = TARGET.load(Ordering::SeqCst);
-    unsafe {
-        let _ = MH_DisableHook(target as *mut c_void);
+    let disabled = unsafe { MH_DisableHook(target as *mut c_void) };
+    if !matches!(disabled, MH_STATUS::MH_OK | MH_STATUS::MH_ERROR_DISABLED) {
+        log!("autocast: could not disable Update hook: {disabled:?}");
+        return;
     }
+    TARGET.store(0, Ordering::SeqCst);
+    // This wait preserves the existing eject behavior; reset never frees a trampoline.
     let t0 = std::time::Instant::now();
     while IN_FLIGHT.load(Ordering::SeqCst) > 0 && t0.elapsed().as_secs() < 3 {
         std::thread::sleep(std::time::Duration::from_millis(5));
     }
-    std::thread::sleep(std::time::Duration::from_millis(50));
-    log!("autocast: hook removed (in flight {})", IN_FLIGHT.load(Ordering::SeqCst));
+    log!("autocast: hook disabled (in flight {}; original retained)", IN_FLIGHT.load(Ordering::SeqCst));
 }
 
 /// Battle changed: entity ids restart, so drop anything aimed at the old battle.
 pub fn reset_for_new_battle() {
+    uninstall();
+    if let Ok(mut q) = UPGRADE_QUEUE.lock() {
+        q.clear();
+    }
+    if let Ok(mut q) = RESEARCH_QUEUE.lock() {
+        q.clear();
+    }
+    if let Ok(mut q) = PRODUCTION_QUEUE.lock() {
+        q.clear();
+    }
     if let Ok(mut q) = QUEUE.lock() {
         q.clear();
     }
@@ -645,7 +734,7 @@ fn should_include(sh: &Shared, auto_info: &str) -> bool {
 /// One pass of the feature (worker thread, about once a second).
 /// Returns the scan so the UI can show it.
 pub fn tick(sh: &Shared, enabled: bool, only: Option<(i64, String)>) -> Option<Arc<AutoScan>> {
-    let p = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0)?;
+    let p = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0 && p.operator != 0)?;
     let scan = Arc::new(crate::dossier::autocast_scan(sh, p.slot, p.slot_obj));
     let mut st = STATUS.lock().ok()?;
     st.scan = Some(scan.clone());
@@ -704,4 +793,93 @@ pub fn tick(sh: &Shared, enabled: bool, only: Option<(i64, String)>) -> Option<A
         st.last = format!("queued {queued} auto-cast command(s) at tick {}", p.tick);
     }
     Some(scan)
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use hudhook::mh::{MH_Initialize, MH_STATUS};
+
+    unsafe extern "system" {
+        #[link_name = "MH_RemoveHook"]
+        fn remove_test_hook(target: *mut c_void) -> MH_STATUS;
+    }
+
+    static ORIGINAL_A: AtomicU64 = AtomicU64::new(0);
+    static ORIGINAL_B: AtomicU64 = AtomicU64::new(0);
+
+    #[inline(never)]
+    unsafe extern "C" fn update_a(_: P, dt: f32, running: bool, _: P) {
+        ORIGINAL_A.fetch_add(std::hint::black_box(dt as u64 + u64::from(running)), Ordering::SeqCst);
+    }
+
+    #[inline(never)]
+    unsafe extern "C" fn update_b(_: P, dt: f32, running: bool, _: P) {
+        ORIGINAL_B.fetch_add(std::hint::black_box(dt as u64 * 3 + u64::from(running)), Ordering::SeqCst);
+    }
+
+    struct Cleanup;
+    impl Drop for Cleanup {
+        fn drop(&mut self) {
+            for target in [update_a as *mut c_void, update_b as *mut c_void] {
+                unsafe {
+                    let _ = MH_DisableHook(target);
+                    let _ = remove_test_hook(target);
+                }
+            }
+            INSTALLED.store(false, Ordering::SeqCst);
+            TARGET.store(0, Ordering::SeqCst);
+            UPDATE_HOOKS.lock().unwrap().clear();
+            for trampoline in &TRAMPOLINES {
+                trampoline.store(0, Ordering::SeqCst);
+            }
+            ACTIVE_HOOK.store(usize::MAX, Ordering::SeqCst);
+        }
+    }
+
+    fn attach(target: UpdateFn) {
+        enable_update_hook(target as usize).unwrap();
+    }
+
+    fn call(target: UpdateFn) {
+        unsafe { std::hint::black_box(target)(std::ptr::null_mut(), 2.0, true, std::ptr::null_mut()) };
+    }
+
+    #[test]
+    fn battle_reset_disables_hook_and_allows_same_and_different_targets() {
+        let init = unsafe { MH_Initialize() };
+        assert!(matches!(init, MH_STATUS::MH_OK | MH_STATUS::MH_ERROR_ALREADY_INITIALIZED));
+        let _cleanup = Cleanup;
+        attach(update_a);
+        call(update_a);
+        assert_eq!(ORIGINAL_A.load(Ordering::SeqCst), 3);
+        QUEUE.lock().unwrap().push(Req { ability_type: 0, identifier: "test".into(), owner: 1, retreat: false });
+        reset_for_new_battle();
+        assert!(!INSTALLED.load(Ordering::SeqCst));
+        assert_eq!(TARGET.load(Ordering::SeqCst), 0);
+        assert!(QUEUE.lock().unwrap().is_empty());
+        let calls = hook_calls();
+        call(update_a);
+        assert_eq!(ORIGINAL_A.load(Ordering::SeqCst), 6);
+        assert_eq!(hook_calls(), calls);
+        // Returning to a handler type must not fail with MH_ERROR_ALREADY_CREATED.
+        attach(update_a);
+        call(update_a);
+        assert_eq!(ORIGINAL_A.load(Ordering::SeqCst), 9);
+        reset_for_new_battle();
+        attach(update_b);
+        call(update_b);
+        assert_eq!(ORIGINAL_B.load(Ordering::SeqCst), 7);
+        // Simulate A resuming in its detour after B has become active.
+        // Its immutable trampoline must still call A, never B or a null pointer.
+        call(UPDATE_DETOURS[0]);
+        assert_eq!(ORIGINAL_A.load(Ordering::SeqCst), 12);
+        assert_eq!(ORIGINAL_B.load(Ordering::SeqCst), 7);
+        reset_for_new_battle();
+        let calls = hook_calls();
+        call(update_b);
+        assert_eq!(ORIGINAL_B.load(Ordering::SeqCst), 14);
+        assert_eq!(hook_calls(), calls);
+    }
 }

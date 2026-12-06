@@ -160,4 +160,4 @@ On eject: the worker removes the Update hook, waits for in-flight calls to reach
 
 ## Handler checks (2026-12-05)
 
-Feature ticks and enemy snapshots do not restrict handler type or human count. The queue drain has no handler-class guard. The hook target remains LocalCommandHandler.Update, so removing restrictions alone does not establish compatibility with other handler paths. Recorder samples include all statistics; `withheld:false` is retained in JSON for compatibility.
+Feature ticks and enemy snapshots do not restrict handler type or human count. The queue drain has no handler-class guard. The hook resolves Battle.Instance._commandHandler, reads its actual class through class_full, and hooks that class's Update(Single, Boolean) after checking its own metadata RVA. Battle changes disable the active hook and retain each registration's original trampoline for delayed callbacks. A local operator must exist. No compatibility claim has been verified in-game. Recorder samples include all statistics; `withheld:false` is retained in JSON for compatibility.

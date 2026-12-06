@@ -1,8 +1,25 @@
-recording 29942111_Ork_vs_.jsonl (36 lines this session)
-29942111_Ork_vs_.jsonl  94 samples, 13.1 min, no outcome
-29942086_Ork_vs_.jsonl  122 samples, 16.9 min, loss
-29942038_AdeptusMechanicus_vs_Necron+Ork.jsonl  153 samples, 14.1 min, no outcome
-29942013_AdeptusMechanicus_vs_Ork.jsonl  134 samples, 16.3 min, win
-29941990_AdeptusMechanicus_vs_Necron+Ork.jsonl  53 samples, 14.4 min, win
-29941987_AdeptusMechanicus_vs_Necron+Ork.jsonl  69 samples, 14.4 min, win
-29941931_Ork_vs_AdeptusMechanicus+Ork+SpaceMarine.jsonl  73 samples, 37.1 min, win
+learning on | context: [networked] Ork vs Necron+Ork+SpaceMarine profile=balanced (bias x1.00)
+model: 26 unit values, 22 priors, 1 profile records
+  unit [networked] Ork vs                                unit_ork_beastboy_choppa_default               n    1 value x0.86 (+explore 0.18)
+  unit [networked] Ork vs                                unit_ork_choppaboy_choppa_default              n    3 value x0.99 (+explore 0.12)
+  unit [networked] Ork vs                                unit_ork_deffdread_bigshoota_default           n    4 value x1.11 (+explore 0.11)
+  unit [networked] Ork vs                                unit_ork_deffkopta_rokkit_default              n    2 value x1.39 (+explore 0.14)
+  unit [networked] Ork vs                                unit_ork_flashgitz_snazzgun_default            n    1 value x0.86 (+explore 0.18)
+  unit [networked] Ork vs                                unit_ork_gretchin_blasta_default               n    1 value x0.86 (+explore 0.18)
+  unit [networked] Ork vs                                unit_ork_gunwagon_kannon_default               n    1 value x1.27 (+explore 0.18)
+  unit [networked] Ork vs                                unit_ork_meganob_kustomshoota_default          n    3 value x1.32 (+explore 0.12)
+  unit [networked] Ork vs                                unit_ork_shootaboy_shoota_default              n    8 value x0.60 (+explore 0.08)
+  unit [networked] Ork vs                                unit_ork_squighogboy_standard_default          n    2 value x0.75 (+explore 0.14)
+  unit [networked] Ork vs                                unit_ork_stormboy_choppa_default               n    4 value x1.11 (+explore 0.11)
+  unit [networked] Ork vs *                              unit_ork_beastboy_choppa_default               n    1 value x0.86 (+explore 0.18)
+  unit [networked] Ork vs *                              unit_ork_choppaboy_choppa_default              n    3 value x0.99 (+explore 0.12)
+  unit [networked] Ork vs *                              unit_ork_deffdread_bigshoota_default           n    4 value x1.11 (+explore 0.11)
+  unit [networked] Ork vs *                              unit_ork_deffkopta_rokkit_default              n    2 value x1.39 (+explore 0.14)
+  unit [networked] Ork vs *                              unit_ork_flashgitz_snazzgun_default            n    1 value x0.86 (+explore 0.18)
+  unit [networked] Ork vs *                              unit_ork_gretchin_blasta_default               n    1 value x0.86 (+explore 0.18)
+  unit [networked] Ork vs *                              unit_ork_gunwagon_kannon_default               n    1 value x1.27 (+explore 0.18)
+  unit [networked] Ork vs *                              unit_ork_meganob_kustomshoota_default          n    3 value x1.32 (+explore 0.12)
+  unit [networked] Ork vs *                              unit_ork_shootaboy_shoota_default              n    8 value x0.60 (+explore 0.08)
+  unit [networked] Ork vs *                              unit_ork_squighogboy_standard_default          n    2 value x0.75 (+explore 0.14)
+  unit [networked] Ork vs *                              unit_ork_stormboy_choppa_default               n    4 value x1.11 (+explore 0.11)
+  profile [mission:DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication] AdeptusMechanicus vs Ork balanced: 1 wins, 0 losses

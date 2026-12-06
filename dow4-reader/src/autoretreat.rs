@@ -78,7 +78,7 @@ fn push_event(st: &mut Status, msg: String) {
 /// One pass. `test_unit`: force a retreat for that unit id (ignores threshold/arming).
 pub fn tick(sh: &Shared, enabled: bool, test_unit: Option<i64>) {
     let t0 = std::time::Instant::now();
-    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0) else { return };
+    let Some(p) = sh.player.lock().ok().and_then(|p| p.clone()).filter(|p| p.battle != 0 && p.operator != 0) else { return };
     let threshold = sh.autoretreat_pct.load(Ordering::Relaxed).clamp(5, 95) as f32;
     let units = crate::units::build_snapshot(sh, p.slot);
     let scan = crate::dossier::autocast_scan(sh, p.slot, p.slot_obj);

@@ -195,6 +195,7 @@ fn walk(sh: &Shared, api: &Api, ix: &Index, snap: &mut EnemySnapshot) -> Result<
     let class_name = |o: usize| mem::read_ptr(o).and_then(|k| class_full(sh, api, ix, k)).map(|c| c.full_name.clone()).unwrap_or_default();
 
     let bps = obj_field(sh, api, ix, battle, "_battleParticipantSystem")?;
+    obj_field(sh, api, ix, bps, "<LocalOperator>k__BackingField")?;
 
     let rel = obj_field(sh, api, ix, bps, "_relationships")?;
     snap.self_relation = relationship(sh, api, ix, rel, snap.own_slot, snap.own_slot).unwrap_or(-1);
